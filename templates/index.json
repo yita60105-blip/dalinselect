@@ -53,9 +53,9 @@
         "auto_rotate": false,
         "change_slides_speed": 5,
         "image_behavior": "none",
-        "dalin_proxy_hero_enabled": true,
+        "dalin_proxy_hero_enabled": false,
         "dalin_brand_hero_enabled": true,
-        "dalin_show_trust_row": true,
+        "dalin_show_trust_row": false,
         "show_text_below": false,
         "accessibility_info": "Dalin Select 日本好物，從日本帶回台灣"
       }
@@ -96,8 +96,8 @@
       },
       "block_order": [
         "service-mercari",
-        "service-ichiban",
-        "service-wish"
+        "service-wish",
+        "service-ichiban"
       ],
       "settings": {
         "heading": "代購服務"
@@ -109,41 +109,37 @@
         "category-food": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/sawaya-15400191328471-main-square.png",
-            "title": "食品",
-            "text": "<p>日本食品與零食</p>",
-            "link_label": "查看商品",
+            "title": "食品零食",
+            "text": "",
+            "link_label": "瀏覽食品零食",
             "link": "/collections/食品"
           }
         },
         "category-drinks": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/sawaya-15400187265239-main-square.png",
-            "title": "果汁・飲品",
-            "text": "<p>日本飲品與果汁</p>",
-            "link_label": "查看商品",
-            "link": "/collections/澤屋-果汁-飲品"
+            "title": "日本好物",
+            "text": "",
+            "link_label": "瀏覽日本好物",
+            "link": ""
           }
         },
         "category-jam": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/sawaya-10314892607703-main-square.png",
-            "title": "果醬",
-            "text": "<p>日本果醬與抹醬</p>",
-            "link_label": "查看商品",
-            "link": "/collections/澤屋-果醬"
+            "title": "衣服",
+            "text": "",
+            "link_label": "瀏覽衣服",
+            "link": "/collections/服飾"
           }
         },
         "category-gifts": {
           "type": "column",
           "settings": {
-            "image": "shopify://shop_images/sawaya-15400190935255-main-square.png",
-            "title": "禮盒",
-            "text": "<p>果汁與果醬禮盒</p>",
-            "link_label": "查看商品",
-            "link": "/collections/澤屋-禮盒"
+            "title": "全部商品",
+            "text": "",
+            "link_label": "瀏覽全部商品",
+            "link": "/collections/all"
           }
         }
       },
@@ -153,12 +149,7 @@
         "category-jam",
         "category-gifts"
       ],
-      "custom_css": [
-        ".multicolumn-card {height: 100%; overflow: hidden; border-radius: 14px; background: #fff;}",
-        ".multicolumn-card__info {padding: 1.2rem;}",
-        "@media (max-width: 749px) {.multicolumn__title, .multicolumn-list {padding-inline: 0; }}",
-        ".multicolumn-card__info .link {display: inline-flex; margin-top: 0.8rem !important; padding: 0.8rem 1.2rem; background: #765b45; color: #fff; border-radius: 99px; text-decoration: none; white-space: nowrap;}"
-      ],
+      "custom_css": [],
       "settings": {
         "title": "商品分類",
         "subtitle": "",
@@ -168,36 +159,27 @@
         "button_label": "",
         "button_link": "",
         "columns_desktop": 4,
-        "column_alignment": "center",
+        "column_alignment": "left",
         "background_style": "none",
         "color_scheme": "scheme-1",
         "columns_mobile": "2",
         "swipe_on_mobile": false,
-        "padding_top": 20,
-        "padding_bottom": 20
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "all-products": {
       "type": "featured-collection",
-      "custom_css": [
-        ".collection__title {margin-block: 0 1rem;}",
-        ".card__media {border-radius: 10px;}",
-        ".card__media img {object-fit: contain !important;}",
-        ".card__information {padding: 0.65rem 0.4rem !important;}",
-        ".card__heading {display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; height: 2.9em; line-height: 1.45; text-align: center;}",
-        ".card-information {text-align: center; margin-top: 0.35rem;}",
-        ".card-wrapper {transition: transform 0.2s;}",
-        "@media (hover: hover) {.card-wrapper:hover {transform: translateY(-2px); }}"
-      ],
+      "custom_css": [],
       "settings": {
         "collection": "dalin-select-首頁精選",
-        "products_to_show": 10,
+        "products_to_show": 8,
         "title": "精選商品",
         "heading_size": "h2",
         "description": "",
         "show_description": false,
         "description_style": "subtitle",
-        "columns_desktop": 5,
+        "columns_desktop": 4,
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
@@ -211,8 +193,8 @@
         "quick_add": "none",
         "columns_mobile": "2",
         "swipe_on_mobile": false,
-        "padding_top": 8,
-        "padding_bottom": 20
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "dalin-shopping-flow": {
@@ -226,9 +208,9 @@
         "step_3_title": "採購與寄送",
         "step_3_text": "完成採購後，我們會安排商品寄送。",
         "reassurance": "",
-        "color_scheme": "",
-        "padding_top": 24,
-        "padding_bottom": 24
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
       }
     },
     "dalin-faq": {
@@ -302,9 +284,9 @@
   },
   "order": [
     "hero-slideshow",
-    "home-services",
     "home-categories",
     "all-products",
+    "home-services",
     "dalin-shopping-flow",
     "dalin-faq"
   ]
