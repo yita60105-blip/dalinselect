@@ -183,6 +183,9 @@
                       {%- if block.settings.line_community_url != blank -%}
                         <li><a class="link link--text list-menu__item list-menu__item--link" href="{{ block.settings.line_community_url }}" target="_blank" rel="noopener">{{ 'dalin.navigation.line_community' | t | escape_once }}</a></li>
                       {%- endif -%}
+                      {%- if settings.social_threads_link != blank -%}
+                        <li><a class="link link--text list-menu__item list-menu__item--link" href="{{ settings.social_threads_link }}" target="_blank" rel="noopener">Threads</a></li>
+                      {%- endif -%}
                       {%- if settings.social_instagram_link != blank -%}
                         <li><a class="link link--text list-menu__item list-menu__item--link" href="{{ settings.social_instagram_link }}" target="_blank" rel="noopener">Instagram</a></li>
                       {%- endif -%}

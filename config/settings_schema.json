@@ -1317,6 +1317,13 @@
       },
       {
         "type": "text",
+        "id": "social_threads_link",
+        "label": "Threads 連結",
+        "placeholder": "https://www.threads.com/@your_account",
+        "info": "留空則不顯示。會出現在頁尾聯絡清單、聯絡區塊與社群圖示。"
+      },
+      {
+        "type": "text",
         "id": "social_youtube_link",
         "label": "t:settings_schema.social-media.settings.social_youtube_link.label",
         "placeholder": "t:settings_schema.social-media.settings.social_youtube_link.info"

@@ -1,38 +1,39 @@
-.dalin-faq-section{padding:.6rem 0 2.8rem}
-.dalin-faq{max-width:110rem;margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none}
-.dalin-faq__intro{margin:0 0 1rem;padding:0 .2rem}
-.dalin-faq__eyebrow{display:block;margin:0 0 .28rem;padding:0;border:0;border-radius:0;background:none;color:rgba(var(--color-foreground),.46);font-size:.82rem;font-weight:700;letter-spacing:.14em}
-.dalin-faq__title{margin:0;font-size:1.48rem;line-height:1.25;font-weight:600;letter-spacing:-.015em}
-.dalin-faq__list{display:block;overflow:hidden;border:.1rem solid rgba(var(--color-foreground),.075);border-radius:1.8rem;background:rgba(var(--color-background),.72);box-shadow:0 .5rem 2rem rgba(61,45,34,.025)}
-.dalin-faq__item{margin:0;border:0;border-radius:0;background:transparent;overflow:hidden}
-.dalin-faq__item+.dalin-faq__item{border-top:.1rem solid rgba(var(--color-foreground),.07)}
-.dalin-faq__question{display:grid;grid-template-columns:minmax(0,1fr) 2.4rem;align-items:center;gap:.9rem;min-height:5rem;padding:1.05rem 1rem 1.05rem 1.15rem;cursor:pointer;list-style:none}
+/* Dalin Select FAQ（design-system 3-8）：無外框、無陰影，細線分隔，問題列高 >= 56px。文字內容不在這裡處理。 */
+.dalin-faq-section{padding:3.6rem 0}
+.dalin-faq-section--full{padding-top:3.6rem}
+.dalin-faq{max-width:96rem;margin:0 auto;padding:0;background:transparent;border:0;box-shadow:none}
+.dalin-faq__intro{margin:0 0 2.4rem}
+.dalin-faq__eyebrow{display:block;margin:0 0 .4rem;color:var(--dalin-text-muted);font-size:1.2rem;font-weight:400;letter-spacing:.12em}
+.dalin-faq__title{margin:0;font-size:2.2rem;line-height:1.4;font-weight:600;letter-spacing:.04em}
+.dalin-faq__description{margin:.8rem 0 0;max-inline-size:38em;font-size:1.4rem;line-height:1.8;color:var(--dalin-text-muted)}
+.dalin-faq__category{margin:4.8rem 0 1.2rem;font-size:1.7rem;font-weight:600;line-height:1.5;letter-spacing:.02em}
+.dalin-faq__list{display:block;overflow:visible;border:0;border-top:1px solid var(--dalin-line);border-radius:0;background:transparent;box-shadow:none}
+.dalin-faq__item{margin:0;border:0;border-bottom:1px solid var(--dalin-line);border-radius:0;background:transparent;overflow:hidden}
+.dalin-faq__question{display:grid;grid-template-columns:minmax(0,1fr) 2.4rem;align-items:center;gap:1.2rem;min-height:5.6rem;padding:1.2rem 0;cursor:pointer;list-style:none}
 .dalin-faq__question::-webkit-details-marker{display:none}
-.dalin-faq__question-text{font-size:1.13rem;font-weight:600;line-height:1.42;letter-spacing:-.003em}
-.dalin-faq__toggle{position:relative;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:rgba(151,111,79,.07);transition:background-color 160ms ease,transform 180ms cubic-bezier(.2,.8,.2,1)}
-.dalin-faq__toggle::before,.dalin-faq__toggle span{content:"";position:absolute;width:.9rem;height:.1rem;border-radius:999px;background:currentColor;transition:transform 180ms cubic-bezier(.2,.8,.2,1)}
+.dalin-faq__question-text{font-size:1.6rem;font-weight:600;line-height:1.6;letter-spacing:.02em}
+.dalin-faq__toggle{position:relative;display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:0;background:none;transition:transform var(--dalin-motion-ui) var(--dalin-motion-ease)}
+.dalin-faq__toggle::before,.dalin-faq__toggle span{content:"";position:absolute;width:1.4rem;height:.15rem;border-radius:999px;background:currentColor;transition:transform var(--dalin-motion-ui) var(--dalin-motion-ease)}
 .dalin-faq__toggle span{transform:rotate(90deg)}
-.dalin-faq__item[open]{background:rgba(151,111,79,.018)}
-.dalin-faq__item[open] .dalin-faq__toggle{background:rgba(151,111,79,.11);transform:rotate(180deg)}
-.dalin-faq__item[open] .dalin-faq__toggle span{transform:rotate(0)}
-.dalin-faq__answer{padding:0 4.2rem 1.15rem 1.15rem;color:rgba(var(--color-foreground),.64);font-size:1.08rem;line-height:1.68}
+.dalin-faq__item[open]{background:transparent}
+.dalin-faq__item[open] .dalin-faq__toggle{background:none;transform:rotate(45deg)}
+.dalin-faq__item[open] .dalin-faq__toggle span{transform:rotate(90deg)}
+.dalin-faq__answer{max-inline-size:38em;padding:0 4rem 2rem 0;color:rgba(var(--color-foreground),.8);font-size:1.5rem;line-height:1.85;overflow-wrap:anywhere}
 .dalin-faq__answer p{margin:0}
-@media(hover:hover) and (pointer:fine){.dalin-faq__question:hover{background:rgba(151,111,79,.025)}}
-@media(min-width:750px){.dalin-faq-section{padding:1rem 0 3.4rem}.dalin-faq{max-width:96rem}.dalin-faq__intro{margin-bottom:1.2rem}.dalin-faq__title{font-size:1.8rem}.dalin-faq__question{min-height:5.4rem;padding:1.1rem 1.2rem 1.1rem 1.35rem}.dalin-faq__question-text{font-size:1.2rem}.dalin-faq__answer{padding:0 4.6rem 1.3rem 1.35rem;font-size:1.12rem}}
-@media(prefers-reduced-motion:reduce){.dalin-faq__toggle,.dalin-faq__toggle::before,.dalin-faq__toggle span{transition:none}}
-.dalin-faq-section{padding:2.4rem 0 3.4rem}
-.dalin-faq-section--full{padding-top:3.2rem}
-.dalin-faq__intro{margin-bottom:1.8rem}
-.dalin-faq__title{font-size:2.2rem;line-height:1.4}
-.dalin-faq__description{margin:.8rem 0 0;font-size:1.4rem;line-height:1.8;color:rgba(var(--color-foreground),.72)}
-.dalin-faq__category{margin:2.8rem 0 1.2rem;font-size:1.7rem;line-height:1.5}
-.dalin-faq__question{min-height:5.6rem;padding:1.5rem 1.4rem;gap:1.2rem}
-.dalin-faq__question-text{font-size:1.4rem;line-height:1.65}
-.dalin-faq__answer{padding:0 4.8rem 1.6rem 1.4rem;font-size:1.4rem;line-height:1.85;color:rgba(var(--color-foreground),.76);overflow-wrap:anywhere}
 .dalin-faq__answer p+p,.dalin-faq__answer ul{margin-top:1rem}
 .dalin-faq__answer ul{padding-left:2rem;margin-bottom:1rem}
-.dalin-faq__question:focus-visible{outline:.2rem solid currentColor;outline-offset:-.4rem;border-radius:.8rem}
-.dalin-faq__footer{margin-top:1.8rem;text-align:center}
-.dalin-faq__link{display:inline-flex;align-items:center;gap:1rem;padding:1rem 1.6rem;border:.1rem solid rgba(var(--color-foreground),.18);border-radius:999px;color:rgb(var(--color-foreground));font-size:1.4rem;text-decoration:none;min-height:4.4rem}
-.dalin-faq__link:hover{text-decoration:underline;text-underline-offset:.3rem}
-@media(min-width:750px){.dalin-faq-section{padding:3.2rem 0 4.8rem}.dalin-faq-section--full{padding-top:4.8rem}.dalin-faq__title{font-size:2.6rem}.dalin-faq__question{padding:1.6rem 2rem}.dalin-faq__question-text{font-size:1.5rem}.dalin-faq__answer{padding:0 5.6rem 2rem 2rem;font-size:1.5rem}.dalin-faq__category{font-size:1.9rem;margin-top:3.4rem}}
+.dalin-faq__question:focus-visible{outline:.2rem solid rgb(var(--color-foreground));outline-offset:-.2rem;border-radius:.4rem}
+.dalin-faq__footer{margin-top:1.6rem;text-align:left}
+.dalin-faq__link{display:inline-flex;align-items:center;gap:.8rem;min-height:4.4rem;padding:0;border:0;border-radius:0;color:rgb(var(--color-foreground));font-size:1.5rem;text-decoration:none}
+.dalin-faq__link:active{color:var(--dalin-text-muted)}
+@media(hover:hover) and (pointer:fine){.dalin-faq__link:hover{text-decoration:underline;text-underline-offset:.5rem}}
+@media(min-width:750px){
+  .dalin-faq-section{padding:4.8rem 0}
+  .dalin-faq-section--full{padding-top:4.8rem}
+  .dalin-faq__intro{margin-bottom:3.2rem}
+  .dalin-faq__title{font-size:2.8rem}
+  .dalin-faq__question-text{font-size:1.7rem}
+  .dalin-faq__answer{padding-bottom:2.4rem;font-size:1.6rem;line-height:1.85}
+  .dalin-faq__category{font-size:1.9rem}
+}
+@media(prefers-reduced-motion:reduce){.dalin-faq__toggle,.dalin-faq__toggle::before,.dalin-faq__toggle span{transition:none}}

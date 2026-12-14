@@ -57,7 +57,8 @@
         "dalin_brand_hero_enabled": true,
         "dalin_show_trust_row": false,
         "show_text_below": false,
-        "accessibility_info": "Dalin Select 日本好物，從日本帶回台灣"
+        "accessibility_info": "Dalin Select 日本好物，從日本帶回台灣",
+        "dalin_mobile_media_position": "top"
       }
     },
     "home-services": {
@@ -100,7 +101,10 @@
         "service-ichiban"
       ],
       "settings": {
-        "heading": "代購服務"
+        "heading": "代購服務",
+        "show_heading": true,
+        "show_illustrations": false,
+        "color_scheme": "scheme-1"
       }
     },
     "home-categories": {
@@ -280,10 +284,20 @@
         "link_label": "查看完整 FAQ",
         "link_url": "/pages/japan-proxy-faq"
       }
+    },
+    "home-search": {
+      "type": "dalin-home-search",
+      "settings": {
+        "placeholder": "搜尋商品名稱、品牌",
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
     }
   },
   "order": [
     "hero-slideshow",
+    "home-search",
     "home-categories",
     "all-products",
     "home-services",

@@ -39,9 +39,50 @@
   <p class="dalin-mercari-quote__footer">{{ 'dalin.quote.shipping' | t | escape_once }}</p>
 </section>
 {% stylesheet %}
-.dalin-mercari-quote{max-width:1100px;padding-top:48px;padding-bottom:80px;color:#392f29}.dalin-mercari-quote__back{display:inline-block;margin-bottom:40px;color:inherit;text-underline-offset:5px;font-size:14px}.dalin-mercari-quote__intro{max-width:700px}.dalin-mercari-quote__intro>p:first-child{font-size:12px;letter-spacing:.22em;color:#8c735c}.dalin-mercari-quote h1{font-size:clamp(30px,4vw,48px);font-weight:500;margin:16px 0}.dalin-mercari-quote__intro>p:last-child,.dalin-mercari-quote__hint,.dalin-mercari-quote__footer{font-size:15px;line-height:1.85;color:#6b6057}.dalin-mercari-quote__panel{margin-top:35px;padding:36px;background:#f2ebe1}.dalin-mercari-quote__form label{display:block;margin-bottom:12px;font-size:15px}.dalin-mercari-quote__controls{display:flex;gap:12px}.dalin-mercari-quote__controls input{flex:1;min-width:0;border:1px solid #ccbdac;border-radius:0;background:#fff;padding:14px;font:inherit;font-size:15px}.dalin-mercari-quote__controls button,.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;border:1px solid transparent;border-radius:999px;background:#75563f;color:#fff;padding:12px 20px;font:inherit;font-size:14px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .18s ease}.dalin-mercari-quote__controls button:disabled{opacity:.6;cursor:wait}.dalin-mercari-quote__result:not([hidden]){margin-top:28px;border-top:1px solid #d7c9ba;padding-top:24px}.dalin-mercari-quote__product{display:flex;gap:20px;align-items:center}.dalin-mercari-quote__product img{width:110px;height:110px;object-fit:cover}.dalin-mercari-quote__product h2{margin:0 0 6px;font-size:19px;font-weight:500}.dalin-mercari-quote__product p{margin:0;color:#467048}.dalin-mercari-quote__amounts{margin:22px 0 0}.dalin-mercari-quote__amounts>div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #ded1c3}.dalin-mercari-quote__amounts>div:last-child{font-size:19px;font-weight:700}.dalin-mercari-quote__amounts dt,.dalin-mercari-quote__amounts dd{margin:0}.dalin-mercari-quote__footer{margin-top:20px}.dalin-mercari-quote a:focus-visible,.dalin-mercari-quote button:focus-visible,.dalin-mercari-quote input:focus-visible{outline:3px solid #8c735c;outline-offset:3px}@media(max-width:749px){.dalin-mercari-quote{padding-top:28px;padding-bottom:50px}.dalin-mercari-quote__panel{padding:22px}.dalin-mercari-quote__controls{flex-direction:column}.dalin-mercari-quote__controls button{min-height:50px}}
-.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{margin-top:20px}.dalin-mercari-quote__confirm:disabled{opacity:.6;cursor:default}.dalin-mercari-quote__purchase{margin-top:16px}.dalin-mercari-quote__purchase-link{margin:6px 10px 6px 0}.dalin-mercari-quote__purchase p{font-weight:700;color:#467048}
-@media(hover:hover){.dalin-mercari-quote__controls button:not(:disabled):hover,.dalin-mercari-quote__confirm:not(:disabled):hover,.dalin-mercari-quote__purchase-link:hover{background:#684e3b}}@media(prefers-reduced-motion:reduce){.dalin-mercari-quote__controls button,.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{transition:none}}
+.dalin-mercari-quote{max-width:1100px;padding-top:2.8rem;padding-bottom:5rem;color:rgb(var(--color-foreground))}
+.dalin-mercari-quote__back{display:inline-flex;align-items:center;min-height:4.4rem;margin-bottom:2.4rem;color:inherit;text-underline-offset:.5rem;font-size:1.4rem}
+.dalin-mercari-quote__intro{max-width:700px}
+.dalin-mercari-quote__intro>p:first-child{margin:0;font-size:1.2rem;letter-spacing:.16em;color:var(--dalin-text-muted)}
+.dalin-mercari-quote h1{font-size:2.6rem;font-weight:600;line-height:1.35;letter-spacing:.02em;margin:1.2rem 0}
+.dalin-mercari-quote__intro>p:last-child,.dalin-mercari-quote__hint,.dalin-mercari-quote__footer{max-width:38em;font-size:1.5rem;line-height:1.8;color:var(--dalin-text-muted)}
+.dalin-mercari-quote__panel{margin-top:2.4rem;padding:2rem;background:var(--dalin-surface)}
+.dalin-mercari-quote__form label{display:block;margin-bottom:1.2rem;font-size:1.5rem;font-weight:600}
+.dalin-mercari-quote__controls{display:flex;flex-direction:column;gap:1.2rem}
+.dalin-mercari-quote__controls input{flex:1;min-width:0;min-height:5.2rem;border:1px solid var(--dalin-line-strong);border-radius:var(--inputs-radius,.8rem);background:rgb(var(--color-background));color:rgb(var(--color-foreground));padding:0 1.6rem;font:inherit;font-size:1.6rem;letter-spacing:.02em}
+.dalin-mercari-quote__controls button,.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:5.2rem;border:1px solid rgb(var(--color-button));border-radius:var(--buttons-radius,4rem);background:rgb(var(--color-button));color:rgb(var(--color-button-text));padding:1.2rem 3.2rem;font:inherit;font-size:1.6rem;font-weight:600;letter-spacing:.06em;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color var(--dalin-motion-fast) var(--dalin-motion-ease),opacity var(--dalin-motion-fast) var(--dalin-motion-ease)}
+.dalin-mercari-quote__controls button:active,.dalin-mercari-quote__confirm:active,.dalin-mercari-quote__purchase-link:active{opacity:.88}
+.dalin-mercari-quote__controls button:disabled,.dalin-mercari-quote__confirm:disabled{background:var(--dalin-surface);border-color:transparent;color:var(--dalin-text-muted);cursor:not-allowed}
+.dalin-mercari-quote__controls button:disabled{cursor:wait}
+.dalin-mercari-quote__hint{margin:1.2rem 0 0;font-size:1.3rem}
+.dalin-mercari-quote__result:not([hidden]){margin-top:2.4rem;border-top:1px solid var(--dalin-line);padding-top:2.4rem;font-size:1.5rem}
+.dalin-mercari-quote__product{display:flex;gap:1.6rem;align-items:center}
+.dalin-mercari-quote__product img{width:8.8rem;height:8.8rem;object-fit:cover;border-radius:var(--media-radius,.4rem);background:var(--dalin-surface)}
+.dalin-mercari-quote__product h2{margin:0 0 .6rem;font-size:1.7rem;font-weight:600;line-height:1.5}
+.dalin-mercari-quote__product p{margin:0;color:var(--dalin-status-ok)}
+.dalin-mercari-quote__amounts{margin:2rem 0 0;font-variant-numeric:tabular-nums}
+.dalin-mercari-quote__amounts>div{display:flex;justify-content:space-between;align-items:center;gap:2rem;min-height:4.8rem;border-bottom:1px solid var(--dalin-line)}
+.dalin-mercari-quote__amounts>div:last-child{font-size:2rem;font-weight:600}
+.dalin-mercari-quote__amounts dt,.dalin-mercari-quote__amounts dd{margin:0}
+.dalin-mercari-quote__footer{margin-top:2rem;font-size:1.4rem}
+.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{margin-top:2rem}
+.dalin-mercari-quote__confirm{width:100%}
+.dalin-mercari-quote__purchase{margin-top:1.6rem}
+.dalin-mercari-quote__purchase-link{display:flex;margin:.8rem 0 0}
+.dalin-mercari-quote__purchase-link:nth-of-type(2){background:transparent;color:rgb(var(--color-foreground));border-color:rgb(var(--color-foreground))}
+.dalin-mercari-quote__purchase-link:nth-of-type(3){min-height:4.4rem;padding:0;border:0;background:transparent;color:rgb(var(--color-foreground));font-size:1.5rem;font-weight:400;letter-spacing:.04em;text-decoration:underline;text-underline-offset:.5rem}
+.dalin-mercari-quote__purchase p{margin:0;font-weight:600;color:var(--dalin-status-ok)}
+.dalin-mercari-quote a:focus-visible,.dalin-mercari-quote button:focus-visible,.dalin-mercari-quote input:focus-visible{outline:.2rem solid rgb(var(--color-foreground));outline-offset:.3rem}
+@media(min-width:750px){
+.dalin-mercari-quote{padding-top:4.8rem;padding-bottom:8rem}
+.dalin-mercari-quote h1{font-size:3.4rem;line-height:1.3}
+.dalin-mercari-quote__panel{margin-top:3.2rem;padding:3.2rem}
+.dalin-mercari-quote__controls{flex-direction:row;align-items:stretch}
+.dalin-mercari-quote__controls button{flex:none;width:16rem;padding-inline:1.6rem}
+.dalin-mercari-quote__confirm{width:auto}
+.dalin-mercari-quote__purchase-link{display:inline-flex;margin:.8rem 1.2rem .8rem 0}
+}
+@media(hover:hover) and (pointer:fine){.dalin-mercari-quote__controls button:not(:disabled):hover,.dalin-mercari-quote__confirm:not(:disabled):hover,.dalin-mercari-quote__purchase-link:nth-of-type(1):hover{background:rgba(var(--color-button),.86)}.dalin-mercari-quote__purchase-link:nth-of-type(3):hover{text-decoration-thickness:2px}}
+@media(prefers-reduced-motion:reduce){.dalin-mercari-quote__controls button,.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{transition:none}}
 {% endstylesheet %}
 {% javascript %}
 class DalinQuoteError extends Error {}

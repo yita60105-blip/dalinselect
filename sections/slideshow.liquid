@@ -57,7 +57,8 @@
   {%- endif -%}
 {%- elsif section.settings.dalin_brand_hero_enabled -%}
 {%- assign hero_block = section.blocks.first -%}{%- assign hero_alt = hero_block.settings.image.alt | default: '日本選品商品與生活雜貨' -%}
-<div class="dalin-home-hero"><div class="dalin-home-hero__inner page-width"><div class="dalin-home-hero__copy">
+{%- assign hero_scheme = hero_block.settings.color_scheme | default: 'scheme-1' -%}
+<div class="dalin-home-hero color-{{ hero_scheme }} gradient dalin-home-hero--media-{{ section.settings.dalin_mobile_media_position | default: 'top' }}"><div class="dalin-home-hero__inner page-width"><div class="dalin-home-hero__copy">
 {%- if hero_block.settings.dalin_eyebrow != blank -%}<p class="dalin-home-hero__eyebrow">{{ hero_block.settings.dalin_eyebrow | escape }}</p>{%- endif -%}
 {%- if hero_block.settings.dalin_heading_line_1 != blank or hero_block.settings.dalin_heading_line_2 != blank -%}<h1 class="dalin-home-hero__heading"><span>{{ hero_block.settings.dalin_heading_line_1 | escape }}</span><span>{{ hero_block.settings.dalin_heading_line_2 | escape }}</span></h1>{%- endif -%}
 {%- if hero_block.settings.subheading != blank -%}<div class="dalin-home-hero__description rte">{{ hero_block.settings.subheading }}</div>{%- endif -%}
@@ -65,7 +66,7 @@
 {%- if hero_block.settings.button_label != blank -%}<a class="dalin-home-hero__button dalin-home-hero__button--primary" href="{{ hero_block.settings.link | default: '/collections/all' | escape }}">{{ hero_block.settings.button_label | escape }}</a>{%- endif -%}
 {%- if hero_block.settings.dalin_secondary_button_label != blank and hero_block.settings.dalin_secondary_link != blank -%}<a class="dalin-home-hero__button dalin-home-hero__button--secondary" href="{{ hero_block.settings.dalin_secondary_link | escape }}" target="_blank" rel="noopener noreferrer"><span class="svg-wrapper" aria-hidden="true">{{ 'icon-chat-bubble.svg' | inline_asset_content }}</span>{{ hero_block.settings.dalin_secondary_button_label | escape }}</a>{%- endif -%}
 </div></div>
-{%- if hero_block.settings.image != blank -%}<div class="dalin-home-hero__visual">{{ hero_block.settings.image | image_url: width: 1800 | image_tag: alt: hero_alt, widths: '480, 640, 800, 1000, 1200, 1600, 1800', sizes: '(min-width: 990px) 58vw, 100vw', loading: 'eager', fetchpriority: 'high' }}</div>{%- endif -%}</div></div>
+{%- if hero_block.settings.image != blank -%}<div class="dalin-home-hero__visual">{{ hero_block.settings.image | image_url: width: 1800 | image_tag: alt: hero_alt, widths: '480, 640, 800, 1000, 1200, 1600, 1800', sizes: '(min-width: 1200px) 640px, (min-width: 990px) 58vw, calc(100vw - 4rem)', loading: 'eager', fetchpriority: 'high' }}</div>{%- endif -%}</div></div>
 {%- if section.settings.dalin_show_trust_row -%}<div class="dalin-trust-row"><ul class="dalin-trust-row__list page-width" role="list">
 <li><svg class="dalin-trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M12 21s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="9" r="2.2" stroke="currentColor" stroke-width="1.5"/></svg><span><strong>日本當地採購</strong><small>來源透明</small></span></li>
 <li><svg class="dalin-trust-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="m3 7 9-4 9 4v10l-9 4-9-4V7Z" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 7.3 8.5 4 8.5-4M12 11.5V21" stroke="currentColor" stroke-width="1.5"/></svg><span><strong>庫存確認</strong><small>降低缺貨風險</small></span></li>
@@ -344,41 +345,54 @@
 
 {%- endif -%}
 <style>
-#shopify-section-{{ section.id }} .dalin-home-hero{background:#fbf8f3;color:#49392f}
-#shopify-section-{{ section.id }} .dalin-home-hero__inner{box-sizing:border-box;max-width:128rem;min-height:46rem;margin:auto;padding:4.8rem 5rem;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(3rem,5vw,7rem)}
-#shopify-section-{{ section.id }} .dalin-home-hero__copy{max-width:52rem}
-#shopify-section-{{ section.id }} .dalin-home-hero__eyebrow{margin:0 0 1.4rem;color:#84664d;font-size:1.25rem;letter-spacing:.16em}
-#shopify-section-{{ section.id }} .dalin-home-hero__heading{margin:0 0 1.8rem;color:#49392f;font-family:inherit;font-size:clamp(4rem,4.5vw,5.8rem);font-weight:600;line-height:1.34;letter-spacing:.035em;display:flex;flex-direction:column}
-#shopify-section-{{ section.id }} .dalin-home-hero__description{max-width:50rem;color:#5c5047;font-size:1.6rem;line-height:1.9}
-#shopify-section-{{ section.id }} .dalin-home-hero__description p{margin:0 0 .7rem}
-#shopify-section-{{ section.id }} .dalin-home-hero__actions{display:flex;flex-wrap:wrap;gap:1.1rem;margin-top:2.4rem}
-#shopify-section-{{ section.id }} .dalin-home-hero__button{box-sizing:border-box;min-height:5rem;padding:1.2rem 2rem;border:1px solid #806044;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;font-size:1.4rem;font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background-color .18s ease,transform .18s ease}
-#shopify-section-{{ section.id }} .dalin-home-hero__button--primary{background:#75563f;color:#fff}
-#shopify-section-{{ section.id }} .dalin-home-hero__button--primary:hover{background:#624732;transform:translateY(-1px)}
-#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary{background:transparent;color:#684e3b}
-#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary:hover{background:#f0e8df}
-#shopify-section-{{ section.id }} .dalin-home-hero__visual{overflow:hidden;aspect-ratio:1.3;border-radius:1.6rem;background:#f2ece4}
-#shopify-section-{{ section.id }} .dalin-home-hero__visual img{display:block;width:100%;height:100%;object-fit:cover}
-#shopify-section-{{ section.id }} .dalin-trust-row{background:#fffdf9;border-top:1px solid #f0e9e1}
-#shopify-section-{{ section.id }} .dalin-trust-row__list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin:0 auto;padding-top:1.7rem;padding-bottom:1.7rem;list-style:none}
-#shopify-section-{{ section.id }} .dalin-trust-row__list li{display:flex;align-items:center;justify-content:center;gap:.8rem;color:#62564d;line-height:1.4}
-#shopify-section-{{ section.id }} .dalin-trust-icon{width:2.4rem;height:2.4rem;flex:0 0 2.4rem;color:#765a42}
-#shopify-section-{{ section.id }} .dalin-trust-row__list li>span:last-child{display:grid;gap:.2rem;font-size:1.2rem}
-#shopify-section-{{ section.id }} .dalin-trust-row strong{color:#49392f;font-size:1.3rem;font-weight:600}
-@media(max-width:749px){
-#shopify-section-{{ section.id }} .dalin-home-hero__inner{min-height:0;padding:2.5rem 2rem 2.2rem;display:flex;flex-direction:column;align-items:stretch;gap:2rem}
+#shopify-section-{{ section.id }} .dalin-home-hero{color:rgb(var(--color-foreground))}
+#shopify-section-{{ section.id }} .dalin-home-hero__inner{box-sizing:border-box;margin:auto;padding-block:2.4rem 4rem;display:flex;flex-direction:column;align-items:stretch;gap:3.2rem}
+#shopify-section-{{ section.id }} .dalin-home-hero--media-top .dalin-home-hero__visual{order:-1}
+#shopify-section-{{ section.id }} .dalin-home-hero--media-top .dalin-home-hero__inner{gap:2.4rem}
 #shopify-section-{{ section.id }} .dalin-home-hero__copy{max-width:none}
-#shopify-section-{{ section.id }} .dalin-home-hero__eyebrow{margin-bottom:.9rem;font-size:1.15rem}
-#shopify-section-{{ section.id }} .dalin-home-hero__heading{margin-bottom:1.1rem;font-size:clamp(3.2rem,9vw,4.2rem);line-height:1.3}
-#shopify-section-{{ section.id }} .dalin-home-hero__description{font-size:1.4rem;line-height:1.8}
-#shopify-section-{{ section.id }} .dalin-home-hero__actions{display:grid;grid-template-columns:1fr;gap:.8rem;margin-top:1.5rem}
-#shopify-section-{{ section.id }} .dalin-home-hero__button{width:100%;min-height:5rem;padding:1.2rem 1rem}
-#shopify-section-{{ section.id }} .dalin-home-hero__visual{aspect-ratio:1.5;border-radius:1.2rem}
-#shopify-section-{{ section.id }} .dalin-trust-row__list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .5rem;padding-top:1.5rem;padding-bottom:1.5rem}
-#shopify-section-{{ section.id }} .dalin-trust-row__list li{justify-content:flex-start;gap:.55rem}
-#shopify-section-{{ section.id }} .dalin-trust-icon{width:2rem;height:2rem;flex-basis:2rem}
-#shopify-section-{{ section.id }} .dalin-trust-row__list li>span:last-child{font-size:1.05rem}
-#shopify-section-{{ section.id }} .dalin-trust-row strong{font-size:1.1rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__eyebrow{margin:0 0 .8rem;color:var(--dalin-accent);font-size:1.3rem;font-weight:400;line-height:1.4;letter-spacing:.08em}
+#shopify-section-{{ section.id }} .dalin-home-hero__heading{margin:0 0 1.2rem;color:rgb(var(--color-foreground));font-family:inherit;font-size:3.2rem;font-weight:600;line-height:1.3;letter-spacing:.04em;display:flex;flex-direction:column}
+#shopify-section-{{ section.id }} .dalin-home-hero__heading span:empty{display:none}
+#shopify-section-{{ section.id }} .dalin-home-hero__description{max-width:36em;color:var(--dalin-text-muted);font-size:1.5rem;line-height:1.8}
+#shopify-section-{{ section.id }} .dalin-home-hero__description p{margin:0}
+#shopify-section-{{ section.id }} .dalin-home-hero__actions{display:grid;grid-template-columns:1fr;justify-items:stretch;gap:.4rem;margin-top:2.4rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__button{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.7rem;text-decoration:none;font-size:1.6rem;line-height:1.2;transition:background-color var(--dalin-motion-fast) var(--dalin-motion-ease),opacity var(--dalin-motion-fast) var(--dalin-motion-ease)}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--primary{width:100%;min-height:5.2rem;padding:1.2rem 3.2rem;border:1px solid rgb(var(--color-button));border-radius:var(--buttons-radius);background:rgb(var(--color-button));color:rgb(var(--color-button-text));font-weight:600;letter-spacing:.06em}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--primary:active{opacity:.88}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary{min-height:4.4rem;padding:0;border:0;background:transparent;color:rgb(var(--color-foreground));font-size:1.5rem;font-weight:400;letter-spacing:.04em}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary .svg-wrapper{display:none}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary{text-decoration:underline;text-decoration-color:var(--dalin-accent);text-decoration-thickness:1px;text-underline-offset:.5rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary:active{color:var(--dalin-text-muted)}
+#shopify-section-{{ section.id }} .dalin-home-hero__visual{overflow:hidden;aspect-ratio:3/2;border-radius:var(--media-radius);background:var(--dalin-surface)}
+#shopify-section-{{ section.id }} .dalin-home-hero__visual img{display:block;width:100%;height:100%;object-fit:cover}
+#shopify-section-{{ section.id }} .dalin-trust-row{border-top:1px solid var(--dalin-line)}
+#shopify-section-{{ section.id }} .dalin-trust-row__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem .5rem;margin:0 auto;padding-top:1.5rem;padding-bottom:1.5rem;list-style:none}
+#shopify-section-{{ section.id }} .dalin-trust-row__list li{display:flex;align-items:center;justify-content:flex-start;gap:.55rem;color:var(--dalin-text-muted);line-height:1.4}
+#shopify-section-{{ section.id }} .dalin-trust-icon{width:2rem;height:2rem;flex:0 0 2rem;color:rgb(var(--color-foreground))}
+#shopify-section-{{ section.id }} .dalin-trust-row__list li>span:last-child{display:grid;gap:.2rem;font-size:1.2rem}
+#shopify-section-{{ section.id }} .dalin-trust-row strong{color:rgb(var(--color-foreground));font-size:1.3rem;font-weight:600}
+@media(hover:hover) and (pointer:fine){
+#shopify-section-{{ section.id }} .dalin-home-hero__button--primary:hover{background:rgba(var(--color-button),.86)}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--secondary:hover{text-decoration-thickness:2px}
+}
+@media(min-width:750px){
+#shopify-section-{{ section.id }} .dalin-home-hero__inner{padding-block:4rem 4.8rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__heading{font-size:4rem}
+#shopify-section-{{ section.id }} .dalin-trust-row__list{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+#shopify-section-{{ section.id }} .dalin-trust-row__list li{justify-content:center}
+}
+@media(min-width:990px){
+#shopify-section-{{ section.id }} .dalin-home-hero__inner{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;gap:6.4rem;padding-block:6.4rem}
+#shopify-section-{{ section.id }} .dalin-home-hero--media-top .dalin-home-hero__visual{order:0}
+#shopify-section-{{ section.id }} .dalin-home-hero__copy{max-width:44rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__heading{font-size:clamp(4.4rem,4vw,5.6rem);line-height:1.25;letter-spacing:.03em}
+#shopify-section-{{ section.id }} .dalin-home-hero__description{font-size:1.6rem;line-height:1.85}
+#shopify-section-{{ section.id }} .dalin-home-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:2.4rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__button--primary{width:auto;min-height:4.8rem}
+#shopify-section-{{ section.id }} .dalin-home-hero__visual{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){
+#shopify-section-{{ section.id }} .dalin-home-hero__button{transition:none}
 }
 </style>
 {% stylesheet %}
@@ -791,6 +805,16 @@
     {"type":"checkbox","id":"dalin_proxy_hero_enabled","label":"使用日本代購主視覺","default":false},
     {"type":"checkbox","id":"dalin_brand_hero_enabled","label":"使用 Dalin Select 品牌 Hero 版型","default":false},
     {"type":"checkbox","id":"dalin_show_trust_row","label":"顯示首頁信任列","default":true},
+    {
+      "type": "select",
+      "id": "dalin_mobile_media_position",
+      "label": "手機版 Hero 照片位置（品牌 Hero 版型）",
+      "options": [
+        { "value": "top", "label": "照片在上（預設）" },
+        { "value": "bottom", "label": "文字在上、照片在下" }
+      ],
+      "default": "top"
+    },
     {
       "type": "header",
       "content": "t:sections.slideshow.settings.mobile.content"

@@ -57,6 +57,7 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       padding: 0.2rem 0.1rem 0.45rem;
+      scroll-padding-inline: 0.1rem;
     }
 
     .dalin-product-type-bar__track::-webkit-scrollbar {
@@ -69,13 +70,13 @@
       flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      min-height: 3.6rem;
-      padding: 0.7rem 1rem;
-      border: 0.1rem solid rgba(var(--color-foreground), 0.12);
+      min-height: 4.4rem;
+      padding: 0 1.6rem;
+      border: 0.1rem solid rgba(var(--color-foreground), 0.25);
       border-radius: 999px;
-      background: rgba(151, 111, 79, 0.06);
-      color: rgba(var(--color-foreground), 0.74);
-      font-size: 1.25rem;
+      background: transparent;
+      color: rgb(var(--color-foreground));
+      font-size: 1.5rem;
       line-height: 1.2;
       text-decoration: none;
       white-space: nowrap;
@@ -84,15 +85,24 @@
 
     .dalin-product-type-bar__item.is-active,
     .dalin-product-type-bar__item.is-active:visited {
-      border-color: rgba(151, 111, 79, 0.58);
-      background: rgba(151, 111, 79, 0.2);
-      color: rgb(var(--color-foreground));
+      border-color: rgb(var(--color-foreground));
+      background: rgb(var(--color-foreground));
+      color: rgb(var(--color-background));
       font-weight: 600;
     }
 
     .dalin-product-type-bar__item:focus-visible {
-      outline: 0.2rem solid rgba(151, 111, 79, 0.72);
-      outline-offset: 0.2rem;
+      outline: 0.2rem solid rgb(var(--color-foreground));
+      outline-offset: 0.3rem;
+    }
+
+    .dalin-product-type-bar__item:active {
+      opacity: 0.88;
+    }
+
+    .facet-filters__sort.select__select,
+    .select__select {
+      font-size: 1.6rem;
     }
   }
 
@@ -113,6 +123,15 @@
 
   .dalin-stock-shortcut {
     margin-bottom: 1.5rem;
+  }
+
+  .dalin-stock-shortcut .button.button--secondary {
+    min-height: 4.4rem;
+    padding: 0 1.6rem;
+    border-radius: 999px;
+    font-size: 1.5rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
   }
 
   @media (max-width: 749px) {

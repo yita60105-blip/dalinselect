@@ -35,6 +35,19 @@
           <span class="dalin-contact-links__arrow" aria-hidden="true">›</span>
         </a>
 
+        {%- if settings.social_threads_link != blank -%}
+          <a class="dalin-contact-links__action" href="{{ settings.social_threads_link | escape }}" target="_blank" rel="noopener" role="listitem">
+            <span class="dalin-contact-links__icon" aria-hidden="true">
+              {{- 'icon-threads.svg' | inline_asset_content -}}
+            </span>
+            <span class="dalin-contact-links__copy">
+              <span class="dalin-contact-links__label">Threads</span>
+              <span class="dalin-contact-links__meta">{{ 'dalin.contact.social' | t | escape_once }}</span>
+            </span>
+            <span class="dalin-contact-links__arrow" aria-hidden="true">›</span>
+          </a>
+        {%- endif -%}
+
         <a class="dalin-contact-links__action" href="https://www.instagram.com/dalin_select?stkn=MWRjYjdramlyMTJ4eQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" role="listitem">
           <span class="dalin-contact-links__icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" focusable="false">
@@ -55,35 +68,28 @@
 </section>
 
 {% stylesheet %}
-.dalin-contact-links-section{padding:2.8rem 0 3.6rem}
-.dalin-contact-links{padding-top:2.4rem;border-top:.1rem solid rgba(var(--color-foreground),.10)}
-.dalin-contact-links__header{margin-bottom:1.5rem}
-.dalin-contact-links__title{margin:0;font-size:clamp(1.8rem,2.4vw,2.2rem);line-height:1.3;font-weight:600;letter-spacing:-.02em}
-.dalin-contact-links__text{margin:.55rem 0 0;color:rgba(var(--color-foreground),.62);font-size:1.3rem;line-height:1.6}
-.dalin-contact-links__actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
-.dalin-contact-links__action{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;align-items:center;gap:1rem;min-height:7.2rem;padding:1.15rem 1.2rem;border:.1rem solid rgba(var(--color-foreground),.09);border-radius:1.6rem;color:rgb(var(--color-foreground));background:rgba(var(--color-foreground),.018);text-decoration:none;transition:background-color 160ms cubic-bezier(.2,.8,.2,1),transform 160ms cubic-bezier(.2,.8,.2,1),border-color 160ms ease}
-.dalin-contact-links__icon{display:flex;align-items:center;justify-content:center;width:4.2rem;height:4.2rem;border-radius:1.25rem;background:rgba(151,111,79,.10);color:rgb(var(--color-foreground))}
-.dalin-contact-links__icon svg{width:2.25rem;height:2.25rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-.dalin-contact-links__icon .dalin-contact-links__line-logo{width:2.6rem;height:2.6rem}
-.dalin-contact-links__line-word{fill:currentColor;stroke:none;font-family:Arial,sans-serif;font-size:6.1px;font-weight:700;letter-spacing:-.35px}
-.dalin-contact-links__copy{display:flex;flex-direction:column;gap:.18rem;min-width:0}
-.dalin-contact-links__label{font-size:1.35rem;font-weight:600;line-height:1.35}
-.dalin-contact-links__meta{color:rgba(var(--color-foreground),.54);font-size:1.15rem;line-height:1.4}
-.dalin-contact-links__arrow{color:rgba(var(--color-foreground),.34);font-size:2rem;line-height:1}
-@media (hover:hover) and (pointer:fine){.dalin-contact-links__action:hover{background:rgba(151,111,79,.06);border-color:rgba(151,111,79,.18);transform:translateY(-1px)}}
-@media screen and (max-width:749px){
-  .dalin-contact-links-section{padding:2.2rem 0 3rem}
-  .dalin-contact-links{padding-top:2rem}
-  .dalin-contact-links__header{margin-bottom:1.25rem}
-  .dalin-contact-links__actions{grid-template-columns:1fr;gap:.62rem}
-  .dalin-contact-links__action{min-height:6rem;padding:.82rem 1rem;border-radius:1.4rem;grid-template-columns:3.55rem minmax(0,1fr) auto;gap:.9rem}
-  .dalin-contact-links__icon{width:3.55rem;height:3.55rem;border-radius:1.05rem}
-  .dalin-contact-links__icon svg{width:2.1rem;height:2.1rem}
-  .dalin-contact-links__icon .dalin-contact-links__line-logo{width:2.65rem;height:2.65rem}
-  .dalin-contact-links__label{font-size:1.3rem}
-  .dalin-contact-links__meta{font-size:1.12rem}
+.dalin-contact-links-section{padding:3.6rem 0}
+.dalin-contact-links__header{margin-bottom:1.6rem}
+.dalin-contact-links__text{margin:.8rem 0 0;max-inline-size:36em;color:var(--dalin-text-muted);font-size:1.4rem;line-height:1.7}
+.dalin-contact-links__actions{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--dalin-line)}
+.dalin-contact-links__action{display:grid;grid-template-columns:2.4rem minmax(0,1fr) auto;align-items:center;gap:1.6rem;min-height:6.4rem;padding:1.2rem 0;border-bottom:1px solid var(--dalin-line);border-radius:0;background:transparent;color:rgb(var(--color-foreground));text-decoration:none}
+.dalin-contact-links__icon{display:flex;align-items:center;justify-content:center;width:2.4rem;height:2.4rem;border-radius:0;background:none;color:rgb(var(--color-foreground))}
+.dalin-contact-links__icon svg{width:2.4rem;height:2.4rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.dalin-contact-links__icon .dalin-contact-links__line-logo{width:2.4rem;height:2.4rem;fill:currentColor;stroke:none}
+.dalin-contact-links__icon .icon-threads{fill:currentColor;stroke:none}
+.dalin-contact-links__line-word{fill:rgb(var(--color-background));stroke:none;font-family:Arial,sans-serif;font-size:6.1px;font-weight:700;letter-spacing:-.35px}
+.dalin-contact-links__copy{display:flex;flex-direction:column;gap:.2rem;min-width:0}
+.dalin-contact-links__label{font-size:1.5rem;font-weight:600;line-height:1.5;letter-spacing:.02em}
+.dalin-contact-links__meta{color:var(--dalin-text-muted);font-size:1.3rem;line-height:1.6}
+.dalin-contact-links__arrow{color:var(--dalin-text-muted);font-size:2.4rem;line-height:1}
+.dalin-contact-links__action:active{opacity:.88}
+.dalin-contact-links__action:focus-visible{outline:.2rem solid rgb(var(--color-foreground));outline-offset:-.2rem}
+@media (hover:hover) and (pointer:fine){.dalin-contact-links__action:hover .dalin-contact-links__label{text-decoration:underline;text-underline-offset:.5rem}}
+@media screen and (min-width:750px){
+  .dalin-contact-links-section{padding:4.8rem 0}
+  .dalin-contact-links__header{margin-bottom:2.4rem}
+  .dalin-contact-links__actions{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4.8rem}
 }
-@media (prefers-reduced-motion:reduce){.dalin-contact-links__action{transition:none;transform:none!important}}
 {% endstylesheet %}
 
 {% schema %}
