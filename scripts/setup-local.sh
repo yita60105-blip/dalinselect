@@ -9,7 +9,7 @@
 # 事先必須在 Shopify 後台複製上線主題並命名為「Horizon - Dalin 改版開發中」（不要按發佈）。
 set -euo pipefail
 
-STORE="dalinselect.myshopify.com"
+STORE="ebhfru-de.myshopify.com"
 DEV_NAME="Horizon - Dalin 改版開發中"
 GUARD=".claude/shopify-guard.json"
 

@@ -19,7 +19,7 @@ Linux 若缺系統套件，另外在同一個資料夾執行 `npx playwright ins
 
 ## 截圖與基本檢查
 
-前提：使用者已在自己的終端機執行 `shopify theme dev --store dalinselect.myshopify.com`（密碼自己輸入），預覽網址可連線。
+前提：使用者已在自己的終端機執行 `shopify theme dev --store ebhfru-de.myshopify.com`（密碼自己輸入），預覽網址可連線。
 
 ```bash
 node docs/qa/runner/shoot.mjs --base http://127.0.0.1:9292 --out docs/qa/round-1 --pages /,/collections/all,/products/<商品handle>,/cart

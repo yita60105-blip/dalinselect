@@ -8,7 +8,7 @@
 - 品牌：Dalin Select。在日本當地提供**一番賞代抽**與**日本代購**服務，客人主要是台灣的動漫、一番賞玩家。
 - 導流：Threads（@dalin_select）。訂單與客服：LINE。
 - 網站語言：繁體中文（台灣用語）。幣別：新台幣 TWD。商店時區：日本 JST（Asia/Tokyo）。
-- 商店：`dalinselect.myshopify.com`（2026-12-14 查詢時為試用方案）。
+- 商店：`ebhfru-de.myshopify.com`（Shopify CLI 要用這個；`dalinselect.myshopify.com` 是對外顯示的主要網域，CLI 不認）（2026-12-14 查詢時為試用方案）。
 - 目標：做出有高級感、品牌辨識度高，而且**手機上（特別是 iPhone Safari）好看又好用**的商店。
 - 這次是**改版現有的 Shopify 主題**。不可以建立 React／Next.js 或任何新的前端框架專案。
 - **基底主題（2026-12-14 使用者決定）**：開發用主題「Horizon - Dalin 改版開發中」（ID 189083877591）其實是「DalinSelect - Original + SEO Safe」的副本，屬於 **Dawn 系列架構**（`sections/`＋`snippets/`＋JSON 模板，**沒有** Horizon 的 `blocks/` theme blocks 與主題根目錄的 `AGENTS.md`）。使用者要以它為基底繼續。上線中的 Horizon 主題只當參考，不是基底。
@@ -129,7 +129,7 @@
 ## 本機預覽與環境
 
 - 主題檔案放在 repo 根目錄（`shopify theme pull --theme <devThemeId> --path .`）。
-- 本機預覽：使用者在自己的終端機執行 `shopify theme dev --store dalinselect.myshopify.com`，商店密碼自己輸入。預設網址 `http://127.0.0.1:9292`。代理只連這個網址，不自己帶密碼啟動。
+- 本機預覽：使用者在自己的終端機執行 `shopify theme dev --store ebhfru-de.myshopify.com`，商店密碼自己輸入。預設網址 `http://127.0.0.1:9292`。代理只連這個網址，不自己帶密碼啟動。
 - 截圖：Playwright MCP（伺服器名稱 `playwright`）與 `docs/qa/runner/`（Playwright WebKit 腳本）。**Playwright WebKit 只是模擬，不等於真實 iPhone Safari。**
 - 實機檢查由使用者用自己的 iPhone 完成（可用 `theme dev` 輸出的分享預覽連結，或推送到開發用主題後的預覽連結）。
 

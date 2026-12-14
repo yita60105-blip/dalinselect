@@ -37,9 +37,9 @@ color: purple
 2. 確認本機有沒有主題程式碼（`layout/theme.liquid`、`sections/`、`blocks/`、`config/settings_schema.json`）。沒有的話，**告訴使用者建議做法並等待同意**：
    - 在 Shopify 後台複製上線中的主題，命名為「Horizon - Dalin 改版開發中」
    - 使用者把新主題 ID 填進 `.claude/shopify-guard.json` 的 `devThemeId`
-   - 使用者執行 `shopify theme pull --theme <開發用主題 ID> --store dalinselect.myshopify.com --path .`（theme pull 會觸發確認）
+   - 使用者執行 `shopify theme pull --theme <開發用主題 ID> --store ebhfru-de.myshopify.com --path .`（theme pull 會觸發確認）
    - commit 一次，方便回溯
-3. 確認 Shopify CLI 是否安裝與登入（`shopify version`、`shopify theme list --store dalinselect.myshopify.com`）。登入需要使用者自己在瀏覽器完成。
+3. 確認 Shopify CLI 是否安裝與登入（`shopify version`、`shopify theme list --store ebhfru-de.myshopify.com`）。登入需要使用者自己在瀏覽器完成。
 4. 確認截圖工具：`claude mcp list` 看有沒有 `playwright`；`docs/qa/runner/` 有沒有裝好。沒有就列出安裝指令並等待同意（見 `docs/qa/README.md`）。
 5. 整理或更新 `docs/design/brand-brief.md`：列出看得到的既有品牌元素，以及要使用者補充的問題。**等使用者回覆確認後**，在文件最上方把狀態改成「已確認（日期）」，才能進入第 2 步。
 
