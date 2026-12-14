@@ -12,10 +12,10 @@ npm --prefix docs/qa/runner install
 ```
 
 ```bash
-npx --prefix docs/qa/runner playwright install webkit
+cd docs/qa/runner && npx playwright install webkit
 ```
 
-Linux 若缺系統套件，另外執行 `npx --prefix docs/qa/runner playwright install-deps webkit`（需要 sudo）。
+Linux 若缺系統套件，另外在同一個資料夾執行 `npx playwright install-deps webkit`（需要 sudo）。
 
 ## 截圖與基本檢查
 
