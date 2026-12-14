@@ -1,0 +1,50 @@
+/* Keep custom storefront components on the same radius scale as Dawn. */
+body :is(
+  .dalin-service-cards__panel,
+  .dalin-service-cards__card,
+  .dalin-home-hero__visual,
+  .dalin-faq__list,
+  .dalin-mercari-quote__panel,
+  .product__info-container,
+  .cart__footer
+) {
+  border-radius: var(--text-boxes-radius);
+}
+
+body .product-card-wrapper .card__inner.ratio,
+body .product-card-wrapper .card__inner .card__media,
+body .collection-card-wrapper .card__inner.ratio,
+body .product__media-wrapper .product__media {
+  border-radius: var(--media-radius);
+}
+
+body :is(
+  .dalin-proxy-hero__button,
+  .dalin-home-hero__button,
+  .dalin-service-cards__action,
+  .dalin-faq__link,
+  .dalin-product-type-bar__item
+),
+body .dalin-mercari-quote__controls button {
+  border-radius: var(--buttons-radius);
+}
+
+body .dalin-mercari-quote__controls input,
+body :is(.dalin-mobile-sort-menu__button, .dalin-mobile-sort-menu__panel) {
+  border-radius: var(--inputs-radius);
+}
+
+/* Product styles set these radii with !important after the base styles. */
+body .product-form__submit,
+body .shopify-payment-button__button {
+  border-radius: var(--buttons-radius) !important;
+}
+
+body .product-form__input input[type='radio'] + label {
+  border-radius: var(--variant-pills-radius) !important;
+}
+
+body .product-form__input .select__select,
+body .product .quantity {
+  border-radius: var(--inputs-radius) !important;
+}

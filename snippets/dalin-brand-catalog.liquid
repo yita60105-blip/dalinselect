@@ -1,0 +1,65 @@
+{% doc %}
+  @param {collection} catalog_collection - Food or apparel collection whose active brands should be shown.
+  @param {string} section_id - Unique section identifier for accessible heading IDs.
+  @example
+  {% render 'dalin-brand-catalog', catalog_collection: collection, section_id: section.id %}
+{% enddoc %}
+
+{%- assign catalog_vendors = catalog_collection.all_vendors | sort_natural -%}
+{%- assign displayable_brand_count = 0 -%}
+{%- for catalog_vendor in catalog_vendors -%}
+  {%- assign brand_collection_handle = catalog_vendor | handleize -%}
+  {%- if catalog_vendor == '沢屋' -%}
+    {%- assign brand_collection_handle = 'sawaya' -%}
+  {%- endif -%}
+  {%- assign brand_collection = collections[brand_collection_handle] -%}
+  {%- if brand_collection != blank and brand_collection.products_count > 0 -%}
+    {%- assign displayable_brand_count = displayable_brand_count | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+<section class="dalin-brand-catalog page-width" aria-labelledby="dalin-brand-catalog-title-{{ section_id }}">
+  <header class="dalin-brand-catalog__header">
+    <h1 id="dalin-brand-catalog-title-{{ section_id }}" class="h1">{{ catalog_collection.title | escape }}</h1>
+    {%- if catalog_collection.description != blank -%}
+      <div class="dalin-brand-catalog__description rte">{{ catalog_collection.description }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- if displayable_brand_count > 0 -%}
+    <section class="dalin-brand-catalog__brands" aria-labelledby="dalin-brand-catalog-brands-{{ section_id }}">
+      <h2 id="dalin-brand-catalog-brands-{{ section_id }}" class="dalin-brand-catalog__section-title">品牌</h2>
+      <ul class="dalin-brand-catalog__grid list-unstyled" role="list">
+        {%- for catalog_vendor in catalog_vendors -%}
+          {%- assign brand_collection_handle = catalog_vendor | handleize -%}
+          {%- if catalog_vendor == '沢屋' -%}
+            {%- assign brand_collection_handle = 'sawaya' -%}
+          {%- endif -%}
+          {%- assign brand_collection = collections[brand_collection_handle] -%}
+          {%- if brand_collection != blank and brand_collection.products_count > 0 -%}
+            {%- capture brand_label -%}{%- render 'brand-display-label', brand_name: catalog_vendor -%}{%- endcapture -%}
+            {%- assign brand_image = brand_collection.image -%}
+            {%- if brand_image == blank -%}
+              {%- assign first_brand_product = brand_collection.products.first -%}
+              {%- assign brand_image = first_brand_product.featured_image -%}
+            {%- endif -%}
+            <li class="dalin-brand-catalog__item">
+              <a class="dalin-brand-catalog__card" href="{{ brand_collection.url }}" aria-label="{{ brand_label | escape }}：查看商品">
+                <span class="dalin-brand-catalog__media">
+                  {%- if brand_image != blank -%}
+                    {{ brand_image | image_url: width: 720 | image_tag: widths: '360, 540, 720', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', loading: 'lazy', alt: brand_label }}
+                  {%- else -%}
+                    <span class="dalin-brand-catalog__placeholder" aria-hidden="true">{{ brand_label | slice: 0, 1 | escape }}</span>
+                  {%- endif -%}
+                </span>
+                <span class="dalin-brand-catalog__details">
+                  <span class="dalin-brand-catalog__name">{{ brand_label | escape }}</span>
+                  <span class="dalin-brand-catalog__link">查看商品 <span aria-hidden="true">→</span></span>
+                </span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </section>
+  {%- endif -%}
+</section>

@@ -1,0 +1,91 @@
+<section class="dalin-contact-links-section">
+  <div class="page-width">
+    <div class="dalin-contact-links">
+      <div class="dalin-contact-links__header">
+        <h2 class="dalin-contact-links__title">{{ 'dalin.contact.title' | t | escape_once }}</h2>
+        <p class="dalin-contact-links__text">{{ 'dalin.contact.intro' | t | escape_once }}</p>
+      </div>
+
+      <div class="dalin-contact-links__actions" role="list" aria-label="{{ 'dalin.contact.links' | t | escape_once }}">
+        <a class="dalin-contact-links__action" href="https://line.me/R/ti/p/@585jqdil" target="_blank" rel="noopener" role="listitem">
+          <span class="dalin-contact-links__icon" aria-hidden="true">
+            <svg class="dalin-contact-links__line-logo" viewBox="0 0 32 32" focusable="false">
+              <path d="M16 5.2C9.8 5.2 4.8 9.2 4.8 14.1c0 4.4 3.9 8 9.1 8.8.4.1.9.3 1 .6.1.3.1.8 0 1.1l-.2 1c-.1.3-.3 1.2 1 .7 1.3-.5 6.7-4 9.1-6.8 1.5-1.6 2.4-3.4 2.4-5.4C27.2 9.2 22.2 5.2 16 5.2Z"/>
+              <text x="16" y="16.7" text-anchor="middle" class="dalin-contact-links__line-word">LINE</text>
+            </svg>
+          </span>
+          <span class="dalin-contact-links__copy">
+            <span class="dalin-contact-links__label">{{ 'dalin.contact.account' | t | escape_once }}</span>
+            <span class="dalin-contact-links__meta">{{ 'dalin.contact.help' | t | escape_once }}</span>
+          </span>
+          <span class="dalin-contact-links__arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="dalin-contact-links__action" href="https://line.me/ti/g2/KNc-R0SGL6EH25_W1IITmXjxwre3q4fgc1DvbA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" rel="noopener" role="listitem">
+          <span class="dalin-contact-links__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M8.2 11.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM15.8 10.4a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+              <path d="M3.8 18.6c.5-3 2.2-4.7 4.4-4.7s3.9 1.7 4.4 4.7M12.7 18.6c.4-2.5 1.7-3.9 3.5-3.9 1.7 0 3 1.4 3.5 3.9"/>
+            </svg>
+          </span>
+          <span class="dalin-contact-links__copy">
+            <span class="dalin-contact-links__label">{{ 'dalin.contact.community' | t | escape_once }}</span>
+            <span class="dalin-contact-links__meta">{{ 'dalin.contact.news' | t | escape_once }}</span>
+          </span>
+          <span class="dalin-contact-links__arrow" aria-hidden="true">›</span>
+        </a>
+
+        <a class="dalin-contact-links__action" href="https://www.instagram.com/dalin_select?stkn=MWRjYjdramlyMTJ4eQ%3D%3D&utm_source=qr" target="_blank" rel="noopener" role="listitem">
+          <span class="dalin-contact-links__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <rect x="4.5" y="4.5" width="15" height="15" rx="4"/>
+              <circle cx="12" cy="12" r="3.4"/>
+              <circle cx="16.9" cy="7.3" r="1"/>
+            </svg>
+          </span>
+          <span class="dalin-contact-links__copy">
+            <span class="dalin-contact-links__label">Instagram</span>
+            <span class="dalin-contact-links__meta">{{ 'dalin.contact.social' | t | escape_once }}</span>
+          </span>
+          <span class="dalin-contact-links__arrow" aria-hidden="true">›</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+.dalin-contact-links-section{padding:2.8rem 0 3.6rem}
+.dalin-contact-links{padding-top:2.4rem;border-top:.1rem solid rgba(var(--color-foreground),.10)}
+.dalin-contact-links__header{margin-bottom:1.5rem}
+.dalin-contact-links__title{margin:0;font-size:clamp(1.8rem,2.4vw,2.2rem);line-height:1.3;font-weight:600;letter-spacing:-.02em}
+.dalin-contact-links__text{margin:.55rem 0 0;color:rgba(var(--color-foreground),.62);font-size:1.3rem;line-height:1.6}
+.dalin-contact-links__actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.9rem}
+.dalin-contact-links__action{display:grid;grid-template-columns:4.2rem minmax(0,1fr) auto;align-items:center;gap:1rem;min-height:7.2rem;padding:1.15rem 1.2rem;border:.1rem solid rgba(var(--color-foreground),.09);border-radius:1.6rem;color:rgb(var(--color-foreground));background:rgba(var(--color-foreground),.018);text-decoration:none;transition:background-color 160ms cubic-bezier(.2,.8,.2,1),transform 160ms cubic-bezier(.2,.8,.2,1),border-color 160ms ease}
+.dalin-contact-links__icon{display:flex;align-items:center;justify-content:center;width:4.2rem;height:4.2rem;border-radius:1.25rem;background:rgba(151,111,79,.10);color:rgb(var(--color-foreground))}
+.dalin-contact-links__icon svg{width:2.25rem;height:2.25rem;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.dalin-contact-links__icon .dalin-contact-links__line-logo{width:2.6rem;height:2.6rem}
+.dalin-contact-links__line-word{fill:currentColor;stroke:none;font-family:Arial,sans-serif;font-size:6.1px;font-weight:700;letter-spacing:-.35px}
+.dalin-contact-links__copy{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+.dalin-contact-links__label{font-size:1.35rem;font-weight:600;line-height:1.35}
+.dalin-contact-links__meta{color:rgba(var(--color-foreground),.54);font-size:1.15rem;line-height:1.4}
+.dalin-contact-links__arrow{color:rgba(var(--color-foreground),.34);font-size:2rem;line-height:1}
+@media (hover:hover) and (pointer:fine){.dalin-contact-links__action:hover{background:rgba(151,111,79,.06);border-color:rgba(151,111,79,.18);transform:translateY(-1px)}}
+@media screen and (max-width:749px){
+  .dalin-contact-links-section{padding:2.2rem 0 3rem}
+  .dalin-contact-links{padding-top:2rem}
+  .dalin-contact-links__header{margin-bottom:1.25rem}
+  .dalin-contact-links__actions{grid-template-columns:1fr;gap:.62rem}
+  .dalin-contact-links__action{min-height:6rem;padding:.82rem 1rem;border-radius:1.4rem;grid-template-columns:3.55rem minmax(0,1fr) auto;gap:.9rem}
+  .dalin-contact-links__icon{width:3.55rem;height:3.55rem;border-radius:1.05rem}
+  .dalin-contact-links__icon svg{width:2.1rem;height:2.1rem}
+  .dalin-contact-links__icon .dalin-contact-links__line-logo{width:2.65rem;height:2.65rem}
+  .dalin-contact-links__label{font-size:1.3rem}
+  .dalin-contact-links__meta{font-size:1.12rem}
+}
+@media (prefers-reduced-motion:reduce){.dalin-contact-links__action{transition:none;transform:none!important}}
+{% endstylesheet %}
+
+{% schema %}
+{"name":"Dalin Select 聯絡方式","settings":[],"presets":[{"name":"Dalin Select 聯絡方式"}]}
+{% endschema %}

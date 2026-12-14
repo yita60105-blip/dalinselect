@@ -1,0 +1,25 @@
+<a
+  class="dalin-contact-float"
+  href="https://line.me/R/ti/p/@585jqdil"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="加入 Dalin Select LINE 官方帳號"
+>
+  <svg class="dalin-contact-float__icon" viewBox="0 0 32 32" focusable="false" aria-hidden="true">
+    <path fill="#fff" d="M16 5.2C9.8 5.2 4.8 9.2 4.8 14.1c0 4.4 3.9 8 9.1 8.8.4.1.9.3 1 .6.1.3.1.8 0 1.1l-.2 1c-.1.3-.3 1.2 1 .7 1.3-.5 6.7-4 9.1-6.8 1.5-1.6 2.4-3.4 2.4-5.4C27.2 9.2 22.2 5.2 16 5.2Z"/>
+    <text x="16" y="16.7" text-anchor="middle" fill="#06c755" font-family="Arial, sans-serif" font-size="6.1" font-weight="700" letter-spacing="-.35">LINE</text>
+  </svg>
+  <span class="dalin-contact-float__tooltip" aria-hidden="true">LINE 聯絡我們</span>
+</a>
+
+{% stylesheet %}
+.dalin-contact-float{position:fixed;z-index:50;right:2.4rem;bottom:2.4rem;display:grid;place-items:center;width:5rem;height:5rem;box-sizing:border-box;border:1px solid rgba(151,111,79,.22);border-radius:50%;background:#06c755;color:#fff;box-shadow:0 3px 14px rgba(38,59,45,.16),0 1px 3px rgba(65,46,28,.12);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:opacity 160ms ease,transform 160ms ease,box-shadow 160ms ease,visibility 160ms ease}
+.dalin-contact-float__icon{display:block;width:3.2rem;height:3.2rem}
+.dalin-contact-float__tooltip{position:absolute;right:calc(100% + 1rem);top:50%;padding:.65rem 1rem;border:1px solid #eadfd2;border-radius:999px;background:#fffaf3;color:#59463a;box-shadow:0 4px 14px rgba(55,38,25,.12);font-size:1.2rem;font-weight:600;line-height:1.2;white-space:nowrap;opacity:0;visibility:hidden;pointer-events:none;transform:translate(4px,-50%);transition:opacity 140ms ease,transform 140ms ease,visibility 140ms ease}
+.dalin-contact-float:focus-visible{outline:2px solid #755742;outline-offset:4px}
+.dalin-contact-float--obscured{opacity:0;visibility:hidden;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.dalin-contact-float:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(38,59,45,.2),0 2px 5px rgba(65,46,28,.12)}.dalin-contact-float:hover .dalin-contact-float__tooltip,.dalin-contact-float:focus-visible .dalin-contact-float__tooltip{opacity:1;visibility:visible;transform:translate(0,-50%)}}
+@media screen and (max-width:749px){.dalin-contact-float{right:1.6rem;bottom:calc(1.6rem + env(safe-area-inset-bottom,0px));width:5.4rem;height:5.4rem}.dalin-contact-float__icon{width:3.4rem;height:3.4rem}}
+@media (prefers-reduced-motion:reduce){.dalin-contact-float,.dalin-contact-float__tooltip{transition:none}}
+{% endstylesheet %}
+

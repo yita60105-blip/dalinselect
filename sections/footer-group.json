@@ -1,0 +1,118 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "dalin-faq": {
+      "type": "dalin-faq",
+      "blocks": {
+        "faq_1": {
+          "type": "faq",
+          "settings": {
+            "question": "問題 01",
+            "answer": ""
+          }
+        },
+        "faq_2": {
+          "type": "faq",
+          "settings": {
+            "question": "問題 02",
+            "answer": ""
+          }
+        },
+        "faq_3": {
+          "type": "faq",
+          "settings": {
+            "question": "問題 03",
+            "answer": ""
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "question": "問題 04",
+            "answer": ""
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "question": "問題 05",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "faq_1",
+        "faq_2",
+        "faq_3",
+        "faq_4",
+        "faq_5"
+      ],
+      "settings": {
+        "heading": "常見問題"
+      },
+      "disabled": true
+    },
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "newsletter_enable": true,
+        "enable_follow_on_shop": true,
+        "show_social": false,
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "payment_enable": true,
+        "show_policy": true,
+        "margin_top": 0,
+        "padding_top": 28,
+        "padding_bottom": 24,
+        "newsletter_heading": "掌握 Dalin Select 最新消息"
+      },
+      "blocks": {
+        "shopping": {
+          "type": "link_list",
+          "settings": {
+            "heading": "購物協助",
+            "menu": "footer",
+            "link_group": "shopping"
+          }
+        },
+        "services": {
+          "type": "link_list",
+          "settings": {
+            "heading": "服務",
+            "menu": "footer",
+            "link_group": "service"
+          }
+        },
+        "contact": {
+          "type": "dalin_contact",
+          "settings": {
+            "heading": "聯絡我們",
+            "line_url": "https://line.me/R/ti/p/@585jqdil",
+            "line_community_url": "https://line.me/ti/g2/KNc-R0SGL6EH25_W1IITmXjxwre3q4fgc1DvbA?utm_source=invitation&utm_medium=link_copy&utm_campaign=default"
+          }
+        }
+      },
+      "block_order": [
+        "contact",
+        "shopping",
+        "services"
+      ]
+    }
+  },
+  "order": [
+    "dalin-faq",
+    "footer"
+  ]
+}

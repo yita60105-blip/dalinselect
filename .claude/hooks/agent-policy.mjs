@@ -11,13 +11,34 @@ import { testerBash } from './tester-bash.mjs';
 
 const THEME_DIRS = ['assets', 'blocks', 'config', 'layout', 'locales', 'sections', 'snippets', 'templates'];
 const PROTECTED_FILES = [
-  'assets/dalin-',
+  // 即時庫存確認（Dawn 基底與 Horizon 版檔名）
+  'assets/dalin-source-stock.js',
+  'assets/dalin-dawn-purchase-guard.js',
+  'assets/dalin-dawn-cart-guard.js',
+  'assets/dalin-purchase-guard',
+  'assets/dalin-cart-guard',
   'snippets/dalin-',
   'templates/cart.dalin-stock.liquid',
+  // 給 AI 代理讀的營運說明
+  'templates/agents.md.liquid',
+  // 商品頁、加入購物車、商品選項、購物車（Dawn 基底）
+  'sections/main-product.liquid',
+  'sections/main-cart-items.liquid',
+  'sections/main-cart-footer.liquid',
+  'snippets/buy-buttons.liquid',
+  'snippets/cart-drawer.liquid',
+  'snippets/cart-notification.liquid',
+  'snippets/product-variant-picker.liquid',
+  'snippets/product-variant-options.liquid',
+  'assets/global.js',
+  'assets/product-info.js',
   'assets/product-form.js',
+  'assets/cart.js',
+  'assets/cart-notification.js',
+  'assets/cart-drawer.js',
+  // Horizon 版（保留，避免日後切換基底時漏防）
   'assets/variant-picker.js',
   'assets/sticky-add-to-cart.js',
-  'assets/cart-drawer.js',
   'assets/component-cart-items.js',
   'blocks/buy-buttons.liquid',
   'blocks/add-to-cart.liquid',
@@ -25,6 +46,7 @@ const PROTECTED_FILES = [
   'snippets/quick-add.liquid',
   'snippets/cart-summary.liquid',
   'snippets/scripts.liquid',
+  // SEO
   'snippets/meta-tags.liquid',
 ];
 

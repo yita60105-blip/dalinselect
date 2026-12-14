@@ -1,0 +1,185 @@
+<section class="dalin-mercari-quote page-width" data-endpoint="https://dalin-select-merukari.vercel.app/api/quote" data-purchase-endpoint="https://dalin-select-merukari.vercel.app/api/purchase"
+  data-locale="{{ localization.language.iso_code | escape }}"
+  data-copy-checking="{{ 'dalin.quote.checking' | t | escape_once }}"
+  data-copy-quote-error="{{ 'dalin.quote.quote_error' | t | escape_once }}"
+  data-copy-unverified="{{ 'dalin.quote.unverified' | t | escape_once }}"
+  data-copy-available="{{ 'dalin.quote.available' | t | escape_once }}"
+  data-copy-yen="{{ 'dalin.quote.yen' | t | escape_once }}"
+  data-copy-item-twd="{{ 'dalin.quote.item_twd' | t | escape_once }}"
+  data-copy-fee="{{ 'dalin.quote.fee' | t | escape_once }}"
+  data-copy-total="{{ 'dalin.quote.total' | t | escape_once }}"
+  data-copy-confirm="{{ 'dalin.quote.confirm' | t | escape_once }}"
+  data-copy-creating="{{ 'dalin.quote.creating' | t | escape_once }}"
+  data-copy-purchase-error="{{ 'dalin.quote.purchase_error' | t | escape_once }}"
+  data-copy-missing-price="{{ 'dalin.quote.missing_price' | t | escape_once }}"
+  data-copy-cart="{{ 'dalin.quote.cart' | t | escape_once }}"
+  data-copy-checkout="{{ 'dalin.quote.checkout' | t | escape_once }}"
+  data-copy-product-page="{{ 'dalin.quote.product_page' | t | escape_once }}"
+  data-copy-missing-link="{{ 'dalin.quote.missing_link' | t | escape_once }}"
+  data-copy-created-total="{{ 'dalin.quote.created_total' | t | escape_once }}"
+  data-copy-created="{{ 'dalin.quote.created' | t | escape_once }}"
+>
+  <a class="dalin-mercari-quote__back" href="{{ routes.root_url }}">{{ 'dalin.quote.home' | t | escape_once }}</a>
+  <div class="dalin-mercari-quote__intro">
+    <p>MERCARI · JAPAN</p>
+    <h1>{{ 'dalin.quote.title' | t | escape_once }}</h1>
+    <p>{{ 'dalin.quote.intro' | t | escape_once }}</p>
+  </div>
+  <div class="dalin-mercari-quote__panel">
+    <form class="dalin-mercari-quote__form">
+      <label for="mercari-url-{{ section.id }}">{{ 'dalin.quote.url' | t | escape_once }}</label>
+      <div class="dalin-mercari-quote__controls">
+        <input id="mercari-url-{{ section.id }}" type="url" name="url" inputmode="url" autocomplete="url" required placeholder="https://jp.mercari.com/item/m...">
+        <button type="submit">{{ 'dalin.quote.submit' | t | escape_once }}</button>
+      </div>
+    </form>
+    <p class="dalin-mercari-quote__hint">{{ 'dalin.quote.hint' | t | escape_once }}</p>
+    <div class="dalin-mercari-quote__result" role="status" aria-live="polite" hidden></div>
+  </div>
+  <p class="dalin-mercari-quote__footer">{{ 'dalin.quote.shipping' | t | escape_once }}</p>
+</section>
+{% stylesheet %}
+.dalin-mercari-quote{max-width:1100px;padding-top:48px;padding-bottom:80px;color:#392f29}.dalin-mercari-quote__back{display:inline-block;margin-bottom:40px;color:inherit;text-underline-offset:5px;font-size:14px}.dalin-mercari-quote__intro{max-width:700px}.dalin-mercari-quote__intro>p:first-child{font-size:12px;letter-spacing:.22em;color:#8c735c}.dalin-mercari-quote h1{font-size:clamp(30px,4vw,48px);font-weight:500;margin:16px 0}.dalin-mercari-quote__intro>p:last-child,.dalin-mercari-quote__hint,.dalin-mercari-quote__footer{font-size:15px;line-height:1.85;color:#6b6057}.dalin-mercari-quote__panel{margin-top:35px;padding:36px;background:#f2ebe1}.dalin-mercari-quote__form label{display:block;margin-bottom:12px;font-size:15px}.dalin-mercari-quote__controls{display:flex;gap:12px}.dalin-mercari-quote__controls input{flex:1;min-width:0;border:1px solid #ccbdac;border-radius:0;background:#fff;padding:14px;font:inherit;font-size:15px}.dalin-mercari-quote__controls button,.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:50px;border:1px solid transparent;border-radius:999px;background:#75563f;color:#fff;padding:12px 20px;font:inherit;font-size:14px;font-weight:600;line-height:1.5;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .18s ease}.dalin-mercari-quote__controls button:disabled{opacity:.6;cursor:wait}.dalin-mercari-quote__result:not([hidden]){margin-top:28px;border-top:1px solid #d7c9ba;padding-top:24px}.dalin-mercari-quote__product{display:flex;gap:20px;align-items:center}.dalin-mercari-quote__product img{width:110px;height:110px;object-fit:cover}.dalin-mercari-quote__product h2{margin:0 0 6px;font-size:19px;font-weight:500}.dalin-mercari-quote__product p{margin:0;color:#467048}.dalin-mercari-quote__amounts{margin:22px 0 0}.dalin-mercari-quote__amounts>div{display:flex;justify-content:space-between;gap:20px;padding:11px 0;border-bottom:1px solid #ded1c3}.dalin-mercari-quote__amounts>div:last-child{font-size:19px;font-weight:700}.dalin-mercari-quote__amounts dt,.dalin-mercari-quote__amounts dd{margin:0}.dalin-mercari-quote__footer{margin-top:20px}.dalin-mercari-quote a:focus-visible,.dalin-mercari-quote button:focus-visible,.dalin-mercari-quote input:focus-visible{outline:3px solid #8c735c;outline-offset:3px}@media(max-width:749px){.dalin-mercari-quote{padding-top:28px;padding-bottom:50px}.dalin-mercari-quote__panel{padding:22px}.dalin-mercari-quote__controls{flex-direction:column}.dalin-mercari-quote__controls button{min-height:50px}}
+.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{margin-top:20px}.dalin-mercari-quote__confirm:disabled{opacity:.6;cursor:default}.dalin-mercari-quote__purchase{margin-top:16px}.dalin-mercari-quote__purchase-link{margin:6px 10px 6px 0}.dalin-mercari-quote__purchase p{font-weight:700;color:#467048}
+@media(hover:hover){.dalin-mercari-quote__controls button:not(:disabled):hover,.dalin-mercari-quote__confirm:not(:disabled):hover,.dalin-mercari-quote__purchase-link:hover{background:#684e3b}}@media(prefers-reduced-motion:reduce){.dalin-mercari-quote__controls button,.dalin-mercari-quote__confirm,.dalin-mercari-quote__purchase-link{transition:none}}
+{% endstylesheet %}
+{% javascript %}
+class DalinQuoteError extends Error {}
+document.querySelectorAll('.dalin-mercari-quote').forEach((section) => {
+  const form = section.querySelector('form');
+  const result = section.querySelector('.dalin-mercari-quote__result');
+  const button = form.querySelector('button');
+  const input = form.elements.namedItem('url');
+  let quoteRevision = 0;
+
+  input.addEventListener('input', () => {
+    quoteRevision++;
+    result.hidden = true;
+    result.replaceChildren();
+  });
+  const money = (value) => new Intl.NumberFormat(section.dataset.locale).format(value);
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+
+    const quotedUrl = input.value.trim();
+    const revision = ++quoteRevision;
+    const isCurrentQuote = () => revision === quoteRevision && input.value.trim() === quotedUrl;
+
+    result.hidden = false;
+    result.textContent = section.dataset.copyChecking;
+    button.disabled = true;
+    try {
+      const response = await fetch(section.dataset.endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: quotedUrl })
+      });
+      const data = await response.json();
+      if (!isCurrentQuote()) return;
+      if (!response.ok) throw new DalinQuoteError((section.dataset.locale === 'zh-TW' && data.error) || section.dataset.copyQuoteError);
+      if (data.status !== 'available' || !Number.isSafeInteger(data.yen) ||
+          !Number.isSafeInteger(data.itemTwd) || !Number.isSafeInteger(data.fee) ||
+          !Number.isSafeInteger(data.total) || !data.title) {
+        throw new DalinQuoteError(section.dataset.copyUnverified);
+      }
+      const product = document.createElement('div');
+      product.className = 'dalin-mercari-quote__product';
+      if (typeof data.image === 'string' && data.image.startsWith('https://')) {
+        const image = document.createElement('img');
+        image.src = data.image;
+        image.alt = '';
+        image.loading = 'lazy';
+        product.append(image);
+      }
+      const detail = document.createElement('div');
+      const title = document.createElement('h2');
+      title.textContent = data.title;
+      const available = document.createElement('p');
+      available.textContent = section.dataset.copyAvailable;
+      detail.append(title, available);
+      product.append(detail);
+      const amounts = document.createElement('dl');
+      amounts.className = 'dalin-mercari-quote__amounts';
+      [
+        [section.dataset.copyYen, '¥' + money(data.yen)],
+        [section.dataset.copyItemTwd, 'NT$' + money(data.itemTwd)],
+        [section.dataset.copyFee, 'NT$' + money(data.fee)],
+        [section.dataset.copyTotal, 'NT$' + money(data.total)]
+      ].forEach(([label, amount]) => {
+        const row = document.createElement('div');
+        const term = document.createElement('dt');
+        const value = document.createElement('dd');
+        term.textContent = label;
+        value.textContent = amount;
+        row.append(term, value);
+        amounts.append(row);
+      });
+      const confirm = document.createElement('button');
+      confirm.type = 'button';
+      confirm.className = 'dalin-mercari-quote__confirm';
+      confirm.textContent = section.dataset.copyConfirm;
+      const purchaseStatus = document.createElement('div');
+      purchaseStatus.className = 'dalin-mercari-quote__purchase';
+      confirm.addEventListener('click', async () => {
+        if (!isCurrentQuote() || button.disabled || confirm.disabled) return;
+
+        confirm.disabled = true;
+        button.disabled = true;
+        input.readOnly = true;
+        confirm.textContent = section.dataset.copyCreating;
+        purchaseStatus.replaceChildren();
+        try {
+          const purchaseResponse = await fetch(section.dataset.purchaseEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: quotedUrl })
+          });
+          const purchase = await purchaseResponse.json();
+          if (!isCurrentQuote()) return;
+          if (!purchaseResponse.ok) throw new DalinQuoteError((section.dataset.locale === 'zh-TW' && purchase.error) || section.dataset.copyPurchaseError);
+          if (!Number.isSafeInteger(purchase.total) || purchase.total <= 0) {
+            throw new DalinQuoteError(section.dataset.copyMissingPrice);
+          }
+          const links = [
+            [section.dataset.copyCart, purchase.cartUrl, '/cart/'],
+            [section.dataset.copyCheckout, purchase.checkoutUrl, '/cart/'],
+            [section.dataset.copyProductPage, purchase.productUrl, '/products/']
+          ].map(([label, href, path]) => {
+            const url = new URL(href);
+            if (url.origin !== 'https://dalinselect.myshopify.com' || !url.pathname.startsWith(path)) {
+              throw new DalinQuoteError(section.dataset.copyMissingLink);
+            }
+            const link = document.createElement('a');
+            link.textContent = label;
+            link.href = url.href;
+            link.className = 'dalin-mercari-quote__purchase-link';
+            return link;
+          });
+          const ready = document.createElement('p');
+          ready.textContent = section.dataset.copyCreatedTotal + money(purchase.total);
+          purchaseStatus.replaceChildren(ready, ...links);
+          confirm.textContent = section.dataset.copyCreated;
+        } catch (error) {
+          if (!isCurrentQuote()) return;
+          purchaseStatus.textContent = (error instanceof DalinQuoteError && error.message) || section.dataset.copyPurchaseError;
+          confirm.disabled = false;
+          confirm.textContent = section.dataset.copyConfirm;
+        } finally {
+          input.readOnly = false;
+          button.disabled = false;
+        }
+      });
+      result.replaceChildren(product, amounts, confirm, purchaseStatus);
+    } catch (error) {
+      if (!isCurrentQuote()) return;
+      result.textContent = (error instanceof DalinQuoteError && error.message) || section.dataset.copyQuoteError;
+    } finally {
+      button.disabled = false;
+    }
+  });
+});
+{% endjavascript %}
+{% schema %}
+{"name":"Mercari 報價表單","settings":[],"presets":[{"name":"Mercari 報價表單"}]}
+{% endschema %}

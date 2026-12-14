@@ -1,0 +1,41 @@
+{% liquid
+  assign product_source_url = product.metafields.dalin_stock.source_url.value
+  assign has_source_stock = false
+  if product_source_url != blank
+    assign has_source_stock = true
+  endif
+  for source_variant in product.variants
+    if source_variant.metafields.dalin_stock.source_url.value != blank
+      assign has_source_stock = true
+      break
+    endif
+  endfor
+%}
+{% if has_source_stock %}
+<script type="application/json" data-dalin-source-stock>
+  {
+    "productId": {{ product.id | append: '' | json }},
+    "endpoint": "https://dalinselect-stock-check.dalinselect.workers.dev/check-stock",
+    "variants": [
+      {% for source_variant in product.variants %}
+        {
+          "id": {{ source_variant.id | append: '' | json }},
+          "options": {{ source_variant.options | json | replace: '<', '\u003c' }}
+        }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ],
+    "checkVariantIds": [
+      {% assign check_separator = '' %}
+      {% for source_variant in product.variants %}
+        {% if product_source_url != blank or source_variant.metafields.dalin_stock.source_url.value != blank %}
+          {{ check_separator }}{{ source_variant.id | append: '' | json }}
+          {% assign check_separator = ',' %}
+        {% endif %}
+      {% endfor %}
+    ]
+  }
+</script>
+{% endif %}
+<div class="product-form__error-message-wrapper" data-dalin-stock-message role="status" aria-live="polite" aria-atomic="true" hidden>
+  <span></span>
+</div>

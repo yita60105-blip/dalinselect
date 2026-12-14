@@ -1,0 +1,22 @@
+{
+  "itemCount": {{ cart.item_count | json }},
+  "endpoint": "https://dalinselect-stock-check.dalinselect.workers.dev/check-stock",
+  "items": [
+    {% for source_item in cart.items %}
+      {
+        "key": {{ source_item.key | json }},
+        "quantity": {{ source_item.quantity | json }},
+        "variantId": {{ source_item.variant.id | append: '' | json }}
+      }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "checkVariantIds": [
+    {% assign check_separator = '' %}
+    {% for source_item in cart.items %}
+      {% if source_item.variant.metafields.dalin_stock.source_url.value != blank or source_item.product.metafields.dalin_stock.source_url.value != blank %}
+        {{ check_separator }}{{ source_item.variant.id | append: '' | json }}
+        {% assign check_separator = ',' %}
+      {% endif %}
+    {% endfor %}
+  ]
+}

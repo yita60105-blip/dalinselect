@@ -1,0 +1,19 @@
+{% doc %}
+Renders a customer-facing brand name while preserving the original Shopify vendor and filter value.
+@param {string} brand_name - The unmodified vendor or filter label.
+@param {string} [filter_param_name] - Shopify filter parameter; only vendor filter labels are localized.
+@param {boolean} [escape_output] - Escapes the output for HTML text when true.
+@example
+{% render 'brand-display-label', brand_name: product.vendor %}
+{% enddoc %}
+{%- assign display_label = brand_name -%}
+{%- if brand_name == '沢屋' -%}
+  {%- if filter_param_name == blank or filter_param_name == 'filter.p.vendor' -%}
+    {%- assign display_label = '澤屋' -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if escape_output -%}
+  {{- display_label | escape -}}
+{%- else -%}
+  {{- display_label -}}
+{%- endif -%}

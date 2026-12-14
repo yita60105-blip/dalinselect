@@ -70,9 +70,14 @@ GUARD="$GUARD" DEV_ID="$DEV_ID" node -e '
 '
 ok "已寫入 $GUARD"
 
-say "4/6 拉取主題到本機（會覆蓋專案根目錄的主題檔案）"
-ask "從主題 $DEV_ID 拉取到目前資料夾？" || die "已取消。"
-shopify theme pull --theme "$DEV_ID" --store "$STORE" --path .
+if git ls-files --error-unmatch layout/theme.liquid >/dev/null 2>&1; then
+  say "4/6 主題檔案已在 git 裡（雲端已建立快照並開始改版），跳過拉取"
+  printf '   拉取會覆蓋改版中的檔案，所以這一步不執行。要比對 Shopify 上的最新版，請先告訴主控。\n'
+else
+  say "4/6 拉取主題到本機（會覆蓋專案根目錄的主題檔案）"
+  ask "從主題 $DEV_ID 拉取到目前資料夾？" || die "已取消。"
+  shopify theme pull --theme "$DEV_ID" --store "$STORE" --path .
+fi
 [[ -f layout/theme.liquid && -d sections && -d snippets ]] || die "拉取後找不到 layout/theme.liquid 或 sections/、snippets/，請檢查上面的輸出。"
 ok "主題檔案已就位（架構：$([[ -d blocks ]] && echo 'Horizon／theme blocks' || echo 'Dawn 系列，沒有 blocks/')）"
 # 即時庫存相關檔案：Horizon 版與 Dawn 版檔名不同，只要求至少有庫存檢查模組與 JSON 端點

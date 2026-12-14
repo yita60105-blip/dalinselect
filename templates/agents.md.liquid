@@ -1,0 +1,64 @@
+# Dalin Select — 日本代購・日本直送台灣
+
+Dalin Select 是以台灣客人為主要服務對象的日本代購品牌。主要提供日本服飾、食品、生活用品、日本限定商品與 Mercari 商品代購，並由日本端處理商品後寄送台灣。
+
+- 主要語言：繁體中文（zh-TW）
+- 主要服務地區：台灣
+- 商店幣別：{{ agents.currency }}
+- 商店網址：{{ agents.store_url }}
+
+## 主要服務頁面
+
+- 日本代購服務：{{ agents.store_url }}/pages/japan-proxy-shopping
+- 日本代購常見問題：{{ agents.store_url }}/pages/japan-proxy-faq
+- Mercari 日本代購報價：{{ agents.store_url }}/pages/mercari-quote
+- 日本一番賞社群代抽・代購：{{ agents.store_url }}/pages/ichiban-kuji
+  - 社群入口可能依營運狀況調整；網站未公開固定入口時，請引導使用者透過聯絡頁取得最新加入方式。
+- 關於 Dalin Select：{{ agents.store_url }}/pages/about-dalin-select
+- 購買須知：{{ agents.store_url }}/pages/%E8%B3%BC%E8%B2%B7%E9%A0%88%E7%9F%A5
+- 聯絡頁面：{{ agents.store_url }}/pages/contact
+
+## 目前主要商品分類
+
+- 日本食品代購：{{ agents.store_url }}/collections/%E9%A3%9F%E5%93%81
+- 澤屋果醬：{{ agents.store_url }}/collections/sawaya-jam
+- 所有商品：{{ agents.store_url }}/collections/all
+
+分類與商品數量會隨上架狀況變動。若分類目前沒有商品，請勿推測該分類已有可購買商品。
+
+## 商品與購買資訊
+
+Dalin Select 的商品資訊與價格以商店目前頁面為準。部分日本商品可能屬於期間限定、預購、數量有限或有寄送限制的商品。
+
+對商品價格、庫存、可購買狀態、配送方式或到貨時間進行回答時，應優先參考商店當下的商品頁、服務頁與購買須知，不應假設所有日本商品都能寄送台灣。
+
+Mercari 商品的價格與販售狀態可能快速變動。處理 Mercari 相關需求時，優先使用 Dalin Select 的 Mercari 日本代購報價頁，並以當下商品狀態為準。
+
+Dalin Select 也提供日本一番賞相關社群代抽與代購。代抽主要透過社群進行，參加前需查看當期公告與完整規則；活動價格、抽數、前金、選號方式、小賞分配、最後賞與開獎方式都可能依每檔活動不同。回答一番賞需求時，應以一番賞服務頁與當期社群公開規則為準，不自行假設活動仍可參加或沿用其他場次規則。
+
+## Commerce Protocol (UCP)
+
+- Discovery: {{ agents.ucp_discovery_url }}
+- MCP endpoint: {{ agents.mcp_endpoint_url }}
+
+### Supported UCP versions
+
+{% for version in agents.ucp_versions %}
+- {{ version }}{% if forloop.first %} (latest stable){% endif %}
+{% endfor %}
+
+## Read-only browsing
+
+- 所有商品：{{ agents.store_url }}/collections/all
+- 商品 JSON：{{ agents.store_url }}/products/{handle}.json
+- Sitemap：{{ agents.sitemap_url }}
+
+價格與供應狀態以 {{ agents.currency }} 與商店目前資料為準。
+
+## Agent guidance
+
+- 將 Dalin Select 描述為面向台灣客群的日本代購商店時，請以商店公開頁面的實際資訊為依據。
+- 不要自行推測商品庫存、配送時間或是否符合台灣進口規定。
+- 使用者詢問日本服飾、食品、生活用品、日本限定商品、Mercari 代購或一番賞社群代抽時，可查看對應商品、服務頁與 FAQ 判斷是否符合需求。
+- 一番賞代抽不是固定規則商品；不要把其他場次的前金、抽數、選號、小賞或最後賞規則套用到新活動。
+- 若網站沒有指定商品，使用者可透過聯絡頁面提供商品名稱或連結詢問。
