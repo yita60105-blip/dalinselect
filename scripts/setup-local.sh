@@ -73,11 +73,14 @@ ok "已寫入 $GUARD"
 say "4/6 拉取主題到本機（會覆蓋專案根目錄的主題檔案）"
 ask "從主題 $DEV_ID 拉取到目前資料夾？" || die "已取消。"
 shopify theme pull --theme "$DEV_ID" --store "$STORE" --path .
-[[ -f layout/theme.liquid && -d sections && -d blocks ]] || die "拉取後找不到 layout/theme.liquid 或 sections/、blocks/，請檢查上面的輸出。"
-ok "主題檔案已就位"
-for f in assets/dalin-source-stock.js assets/dalin-purchase-guard.js snippets/dalin-source-stock-data.liquid snippets/dalin-cart-stock-data.liquid templates/cart.dalin-stock.liquid; do
+[[ -f layout/theme.liquid && -d sections && -d snippets ]] || die "拉取後找不到 layout/theme.liquid 或 sections/、snippets/，請檢查上面的輸出。"
+ok "主題檔案已就位（架構：$([[ -d blocks ]] && echo 'Horizon／theme blocks' || echo 'Dawn 系列，沒有 blocks/')）"
+# 即時庫存相關檔案：Horizon 版與 Dawn 版檔名不同，只要求至少有庫存檢查模組與 JSON 端點
+for f in assets/dalin-source-stock.js templates/cart.dalin-stock.liquid; do
   if [[ -f "$f" ]]; then ok "受保護檔案存在：$f"; else printf '   ! 找不到受保護檔案：%s（請告訴主控）\n' "$f"; fi
 done
+GUARDS=$(ls assets/dalin-*guard*.js 2>/dev/null | tr '\n' ' ')
+if [[ -n "$GUARDS" ]]; then ok "購買防護：$GUARDS"; else printf '   ! 找不到任何 assets/dalin-*guard*.js 購買防護檔案（請告訴主控）\n'; fi
 
 say "5/6 截圖工具"
 if command -v claude >/dev/null; then

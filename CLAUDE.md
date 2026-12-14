@@ -10,7 +10,10 @@
 - 網站語言：繁體中文（台灣用語）。幣別：新台幣 TWD。商店時區：日本 JST（Asia/Tokyo）。
 - 商店：`dalinselect.myshopify.com`（2026-12-14 查詢時為試用方案）。
 - 目標：做出有高級感、品牌辨識度高，而且**手機上（特別是 iPhone Safari）好看又好用**的商店。
-- 這次是**改版現有的 Horizon 主題**。不可以建立 React／Next.js 或任何新的前端框架專案。
+- 這次是**改版現有的 Shopify 主題**。不可以建立 React／Next.js 或任何新的前端框架專案。
+- **基底主題（2026-12-14 使用者決定）**：開發用主題「Horizon - Dalin 改版開發中」（ID 189083877591）其實是「DalinSelect - Original + SEO Safe」的副本，屬於 **Dawn 系列架構**（`sections/`＋`snippets/`＋JSON 模板，**沒有** Horizon 的 `blocks/` theme blocks 與主題根目錄的 `AGENTS.md`）。使用者要以它為基底繼續。上線中的 Horizon 主題只當參考，不是基底。
+- **本文件與各代理檔中凡是寫「Horizon」「theme blocks」「`blocks/`」「`AGENTS.md`」之處，一律以實際基底主題的架構為準**：先讀 `config/settings_schema.json`、`layout/theme.liquid`、`sections/`、`snippets/`，沿用這個主題現有的 section 設定、`{% stylesheet %}`、`custom_css` 與 locales 寫法；設定 ID 以實際 schema 為準（例如配色是 `color_schemes`／`scheme-N`，不是 Horizon 的 `color_palette`）。
+- 商店目前是私人狀態（試用方案、網站準備中），改開發用副本不影響客人；但**日後要發佈時**請對照下方「上線前必做」。
 
 ### 主題清單（2026-12-14 以 Admin API 唯讀查詢）
 
@@ -19,7 +22,7 @@
 | 186219921623 | Horizon - Dalin 即時庫存確認 | **MAIN（上線中）** | ❌ 絕對不可 |
 | 187725414615 | Horizon - Dalin 首頁服務卡（草稿） | UNPUBLISHED | ❌ 不可 |
 | 186113851607 | DalinSelect - Original + SEO Safe | UNPUBLISHED | ❌ 不可 |
-| （待建立） | Horizon - Dalin 改版開發中 | UNPUBLISHED | ✅ 唯一可推送，ID 由使用者填入 `.claude/shopify-guard.json` 的 `devThemeId` |
+| 189083877591 | Horizon - Dalin 改版開發中（實為 Original + SEO Safe 的副本） | UNPUBLISHED | ✅ 唯一可推送，ID 由使用者填入 `.claude/shopify-guard.json` 的 `devThemeId`（`scripts/setup-local.sh` 會自動填） |
 
 ## Shopify 安全規則（所有代理都必須遵守）
 
@@ -29,40 +32,55 @@
 4. 不可以修改商品、價格、庫存、訂單、折扣、客戶等商店資料。不使用 Admin API 寫入（GraphQL mutation）。這次只改主題。
 5. 不可以送出真實訂單或進行付款。**Checkout 與付款流程沒有實際測過，任何報告都不可以寫成「已測試通過」**。
 6. 不可以破壞下方「受保護的既有功能」。
-7. 改動前先讀 Horizon 現有的 `sections/`、`blocks/`、`snippets/`、`config/settings_schema.json` 與主題根目錄的 `AGENTS.md`（Horizon 官方撰寫規範）。優先沿用 Horizon 的 theme blocks 架構與主題設定，讓使用者之後能在主題編輯器調整。**不要把內容寫死在程式碼裡**（文案、圖片、連結走 block／section 設定或 locales）。
+7. 改動前先讀基底主題現有的 `sections/`、`snippets/`、`layout/theme.liquid`、`config/settings_schema.json`（若有 `blocks/` 與 `AGENTS.md` 也要讀）。優先沿用現有的 section 設定與主題設定，讓使用者之後能在主題編輯器調整。**不要把內容寫死在程式碼裡**（文案、圖片、連結走 section／block 設定或 locales）。注意：這個主題既有的 LINE 網址與庫存檢查網址有幾處是寫死在檔案裡的（見下方），改版時要保留，需要時改成可設定並先回報。
 8. 不擅自部署、發布或公開網站，也不修改跟這次改版無關的功能。
 
 這些規則有 hook 強制執行（`.claude/settings.json` 與 `.claude/hooks/`）。被 hook 擋下時，**不要想辦法繞過**，改為回報主控／使用者。
 
 ## 受保護的既有功能
 
-以下清單是 2026-12-14 從上線主題唯讀讀取得出。主題拉到本機後，第一次改動前請再用 Grep 確認（關鍵字：`dalin`、`dalin_stock`、`data-dalin`、`line.me`、`lin.ee`、`threads`）。
+以下清單來自 2026-12-14 以 Admin API **唯讀**讀取「改版開發中」主題（189083877591）。標「已讀」的檔案內容已看過；標「未讀」的只確認檔名存在，改動前必須先完整讀過。拉到本機後，第一次改動前請用 Grep 再確認（關鍵字：`dalin`、`dalin_stock`、`data-dalin`、`line.me`、`threads`）。
 
 ### 1. 即時庫存確認（日本來源庫存檢查）
-- `assets/dalin-source-stock.js`：商品頁即時向日本來源確認庫存
-- `assets/dalin-purchase-guard.js`：購物車／結帳前的庫存防護
-- `snippets/dalin-source-stock-data.liquid`：輸出 `<script type="application/json" data-dalin-source-stock>` 與 `[data-dalin-stock-message]`（`role="status"`、`aria-live="polite"`，狀態 `data-state="sold_out|unknown|..."`）
-- `snippets/dalin-cart-stock-data.liquid` ＋ `templates/cart.dalin-stock.liquid`：`/cart?view=dalin-stock` JSON 端點，給 purchase guard 使用
-- `config/settings_schema.json` 的 `dalin_stock_endpoint` 設定（外部檢查服務：Cloudflare Worker `dalinselect-stock-check`）
+- `assets/dalin-source-stock.js`（未讀）：向日本來源檢查庫存的共用模組
+- `assets/dalin-dawn-purchase-guard.js`（已讀）：商品頁送出加入購物車前先檢查庫存；用 `form.requestSubmit` 放行；依選到的變體選項比對變體 ID
+- `assets/dalin-dawn-cart-guard.js`（未讀）：購物車端的防護
+- `snippets/dalin-dawn-source-stock.liquid`（已讀）：輸出 `<script type="application/json" data-dalin-source-stock>` 與 `<div data-dalin-stock-message role="status" aria-live="polite" aria-atomic="true" hidden>`（狀態寫在 `data-state`）。**只有商品或變體有 `source_url` 時才輸出資料，但訊息容器一律輸出**
+- `snippets/dalin-dawn-cart-stock-data.liquid`（已讀）＋ `templates/cart.dalin-stock.liquid`（已讀）：`/cart?view=dalin-stock` JSON 端點
+- 外部檢查服務：Cloudflare Worker `dalinselect-stock-check.dalinselect.workers.dev/check-stock`，**網址寫死在兩個 snippet 裡**（沒有主題設定）。改版時不可更動
+- 商品頁與購物車需要載入上述 JS／snippet 的位置（`sections/main-product.liquid`、購物車相關 section，未讀）：改這些檔案時必須保留 `product-form`、`variant-selects`、`[name="id"]` 等被防護腳本依賴的結構
 
 ### 2. 日本來源庫存同步寫入的商品資料（metafields）
-- 商品與變體 metafields：`dalin_stock.source_url`、`dalin_stock.source_color`、`dalin_stock.source_size`
+- 商品與變體 metafield：`dalin_stock.source_url`（已確認被使用）。`source_color`／`source_size` 在上線的 Horizon 版本有用到，**這個基底主題的兩個 snippet 沒有讀它們**，若其他檔案有用到請 Grep 確認
 - 這些值在頁面上的輸出位置與格式不可被移除或改名
 
-### 3. 購物車、加入購物車、商品選項（上線主題中已被客製過的 Horizon 檔案）
-- `assets/product-form.js`、`assets/variant-picker.js`、`assets/sticky-add-to-cart.js`
-- `blocks/buy-buttons.liquid`、`blocks/accelerated-checkout.liquid`、`snippets/quick-add.liquid`
-- `snippets/cart-summary.liquid`、`snippets/scripts.liquid`（import map）、`sections/quick-order-list.liquid`
-- 購物車抽屜（`cart_type: drawer`）、`snippets/cart-drawer.liquid`、`assets/cart-drawer.js`、`assets/component-cart-items.js`
-- 改這些檔案前必須先讀完並比對 Horizon 原始行為；保留變體 ID、可售狀態、數量規則、加速結帳與送出語意
+### 3. 購物車、加入購物車、商品選項
+- `sections/main-product.liquid`、`snippets/card-product.liquid`、`assets/global.js`、`layout/theme.liquid`（未讀，檔案很大，改前先讀相關段落）
+- 購物車為 `cart_type: notification`（加入後的通知）；購物車頁與通知相關檔案改前先讀
+- 保留變體 ID、可售狀態、數量規則、加速結帳與送出語意
 
-### 4. SEO
-- `snippets/meta-tags.liquid`、頁面 `<title>`、meta description、結構化資料（JSON-LD）、網址結構、圖片 alt 文字、`<h1>` 層級
+### 4. SEO 與 AI 可讀性
+- `snippets/dalin-structured-data.liquid`（未讀，8.6KB 結構化資料）、`snippets/meta-tags.liquid`（已讀：og／twitter meta）、頁面 `<title>`／meta description、網址結構、圖片 alt、`<h1>` 層級
+- `templates/agents.md.liquid`（已讀）：給 AI 代理讀的商店說明頁（含服務頁網址、一番賞規則提醒、UCP）。**內容是營運規則，不要改寫**；新增或更名服務頁網址時要同步更新
 
-### 5. LINE、Threads 連結
-- 上線主題目前**沒有找到** LINE 或 Threads 的實際網址（頁尾 social-links 是 facebook.com 等預設空網址）。實際網址待使用者在 `docs/design/brand-brief.md` 提供。
-- 舊主題 Instagram：`https://www.instagram.com/dalin_select`
-- 新增的 LINE／Threads 連結要可在主題編輯器設定，不可寫死。
+### 5. LINE、Threads、Instagram 連結
+- `snippets/dalin-contact-float.liquid`（已讀）：全站右下角浮動 LINE 按鈕（`position: fixed`，已處理 `env(safe-area-inset-bottom)`），連到 LINE 官方帳號
+- `sections/dalin-contact-links.liquid`（已讀）：三個入口——LINE 官方帳號、LINE 社群（群組邀請連結）、Instagram `dalin_select`。**網址寫死在 section 內**
+- `templates/index.json` Hero 的次要按鈕「加入 LINE 諮詢代購」
+- **目前整個基底主題沒有 Threads 連結**；新增時要做成可在主題編輯器設定
+- 不要在文件或回報中另外複製貼出這些連結以外的個人資料
+
+### 6. 已經建好的店家內容與自訂區塊（改版時要保留內容與功能）
+- 自訂 sections：`dalin-service-cards`（Mercari 代購／一番賞代抽／許願代購）、`dalin-shopping-flow`（購物流程）、`dalin-faq`（含運費、到貨時間、缺貨處理等營運說明）、`dalin-about`、`dalin-mercari-quote`、`dalin-mercari-card`、`dalin-contact-links`、`snippets/dalin-brand-catalog.liquid`、`snippets/dalin-faq-*.liquid`
+- 自訂樣式與圖片：`assets/dalin-*.css`（`dalin-layout-polish`、`dalin-apple-rounding`、`dalin-brand-catalog`、`dalin-faq`）、`assets/dalin-service-*-illustrated.webp`
+- 首頁 `templates/index.json` 目前結構：`hero-slideshow`（實拍 Hero 圖 `dalin-japan-proxy-hero-20261109.jpg`、LINE 次按鈕）→ `home-services` → `home-categories`（食品／飲品／果醬／禮盒）→ `all-products`（集合 `dalin-select-首頁精選`）→ `dalin-shopping-flow` → `dalin-faq`。**保留 section ID 與設定 ID**，避免使用者在編輯器的設定失效
+- 運費、時程等 FAQ 文字是營運規則，**不得由代理自行改寫**，要改請先回報
+- 疑似遺留的測試檔：`assets/dalin-write-test.txt`（2 bytes）。不要動，列入最終報告請使用者決定
+
+### 上線前必做（日後要發佈改版主題時）
+1. 完整跑過 `shopify theme check` 與本機預覽，確認商品頁、購物車的庫存防護仍會攔截缺貨商品（可用 `docs/qa/runner` 檢查元素是否存在；**實際攔截行為要使用者手動驗證**，checkout 與付款不由代理測）
+2. 對照上線中 Horizon 主題在 2026-11-04 之後有沒有新增的設定或內容，避免遺漏（例如庫存檢查的 `dalin_stock_endpoint` 設定、`source_color`／`source_size` 的處理）
+3. 使用者自己在後台決定是否發佈。代理不可發佈
 
 ## 代理與分工
 
