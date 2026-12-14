@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=393">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:393px;font-family:-apple-system,"PingFang TC","Noto Sans TC","WenQuanYi Zen Hei",sans-serif;background:var(--bg);color:var(--fg);font-size:15px;line-height:1.7;letter-spacing:.02em}
+.tag{position:absolute;top:0;right:0;background:#ff0;color:#000;font-size:11px;padding:2px 6px;z-index:9}
+.ann{background:var(--dark);color:var(--darkfg);font-size:12px;text-align:center;padding:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.logo{font-weight:600;font-size:17px;letter-spacing:.06em}
+.logo i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-left:4px;vertical-align:middle}
+.icons{font-size:13px;color:var(--sub)}
+.hero{padding:24px 20px 28px}
+.photo{height:230px;background:var(--bg2);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px;margin-bottom:22px}
+.eyebrow{font-size:12px;color:var(--accent);letter-spacing:.12em;margin-bottom:6px}
+h1{font-size:30px;font-weight:600;line-height:1.35;letter-spacing:.04em;margin-bottom:8px}
+.lead{color:var(--sub);font-size:14px;margin-bottom:20px}
+.btn{display:block;text-align:center;background:var(--fg);color:var(--btnfg);padding:14px;border-radius:999px;font-size:15px;font-weight:600}
+.link{display:block;text-align:center;margin-top:12px;font-size:14px;color:var(--fg);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--accent)}
+section{padding:28px 20px;border-top:1px solid var(--line)}
+h2{font-size:19px;font-weight:600;margin-bottom:14px;letter-spacing:.04em}
+h2::before{content:"";display:inline-block;width:14px;height:2px;background:var(--accent);vertical-align:middle;margin-right:8px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:var(--bg2);border-radius:4px;padding:18px 14px;font-size:14px}
+.cat.on{outline:2px solid var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card .img{aspect-ratio:1;background:var(--bg2);border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:12px;position:relative}
+.sold{position:absolute;left:8px;top:8px;background:var(--badge);color:var(--fg);font-size:11px;padding:2px 8px;border-radius:999px}
+.card p{font-size:13px;margin-top:8px}
+.card b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+footer{background:var(--dark);color:var(--darkfg);padding:24px 20px;font-size:13px}
+footer span{opacity:.75}
+</style></head><body>
+<div class="ann">日本直送台灣｜LINE 諮詢</div>
+<header><div class="logo">Dalin Select<i></i></div><div class="icons">搜尋　購物車</div></header>
+<div class="hero">
+ <div class="photo">（這裡放現有的 Hero 實拍照片）</div>
+ <div class="eyebrow">日本在地選品</div>
+ <h1>日本好物代購</h1>
+ <p class="lead">精選日本商品・在地代購・安心收貨</p>
+ <a class="btn">開始選購商品</a><a class="link">加入 LINE 諮詢代購</a>
+</div>
+<section><h2>商品分類</h2><div class="cats"><div class="cat on">食品零食</div><div class="cat">日本好物</div><div class="cat">衣服</div><div class="cat">全部商品</div></div></section>
+<section><h2>精選商品</h2><div class="grid">
+ <div class="card"><div class="img">商品照片</div><p>商品名稱</p><b>NT$ 000</b></div>
+ <div class="card"><div class="img"><span class="sold">已售完</span>商品照片</div><p>商品名稱</p><b>NT$ 000</b></div>
+</div></section>
+<footer>LINE　Threads　Instagram<br><span>© Dalin Select</span></footer>
+</body></html>
