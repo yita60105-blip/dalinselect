@@ -54,3 +54,9 @@
 
 **theme check**：error 1（非 MT，同基準）、MT 2464、warning 40。所有 JSON（保留檔頭註解）皆可解析。
 **待畫面驗證**：Hero 3:2／4:3 裁切與焦點、手機首屏高度（見上）、分類磚虛線格（日本好物）與 stretched link、服務清單整列點擊與焦點框、FAQ 與手風琴、頁尾 Threads 位置、Threads 圖示形狀、Mercari 頁三個連結樣式、集合頁膠囊橫滑、段落間細線與標題朱色短線位置。
+
+## P3　只做 3-1 與 3-5（3-2、3-3、3-4 本輪依指示不做）
+- 3-1 `snippets/card-product.liquid`（🔒）：**只加一行** `{% unless card_product.available %} card--sold-out{% endunless %}`，加在 `.card` 外層的 class 清單。沒動結構、連結、`aria-labelledby`；此 snippet 沒有 render `dalin-dawn-source-stock`，也沒動。樣式在 `dalin-design-system.css`（`.card--sold-out .card__media` 不透明度 60%）。
+- 3-5 寫死色改 token：`sections/dalin-about.liquid`（去漸層／陰影／大圓角／負字距，改 `--dalin-line`、`--dalin-text-muted`）、`sections/dalin-mercari-card.liquid`（`--dalin-surface`、前景色、焦點框）、`assets/dalin-brand-catalog.css`（去卡片外框／陰影／滑過浮起，改底盤 `--dalin-surface`、文字 token）。三個檔案已無寫死色碼（grep 確認）。這三個都不在首頁，**待畫面驗證**（`dalin-brand-catalog.css` 目前沒有任何檔案載入，屬孤兒）。
+
+**theme check**：error 1（非 MT，同基準）、MT 2464、warning 40。

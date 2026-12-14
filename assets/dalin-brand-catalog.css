@@ -7,13 +7,13 @@
 .dalin-collection-heading .h1,
 .dalin-brand-catalog__header .h1 {
   margin: 0 0 1rem;
-  color: #3d3028;
+  color: rgb(var(--color-foreground));
 }
 
 .dalin-collection-heading .rte,
 .dalin-brand-catalog__description {
   max-width: 72rem;
-  color: #65564b;
+  color: var(--dalin-text-muted);
 }
 
 .dalin-brand-catalog__brands {
@@ -22,7 +22,7 @@
 
 .dalin-brand-catalog__section-title {
   margin: 0 0 1.4rem;
-  color: #3d3028;
+  color: rgb(var(--color-foreground));
   font-size: calc(var(--font-heading-scale) * 2rem);
 }
 
@@ -42,21 +42,22 @@
   height: 100%;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(91, 69, 52, 0.12);
-  border-radius: 1.8rem;
-  background: #f8f4ed;
-  color: #3d3028;
+  border: 0;
+  border-radius: var(--text-boxes-radius, 0.4rem);
+  background: transparent;
+  color: rgb(var(--color-foreground));
   text-decoration: none;
-  transition: box-shadow 180ms ease, transform 180ms ease;
 }
 
-.dalin-brand-catalog__card:hover {
-  box-shadow: 0 0.8rem 2.2rem rgba(61, 48, 40, 0.1);
-  transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+  .dalin-brand-catalog__card:hover .dalin-brand-catalog__name {
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+  }
 }
 
 .dalin-brand-catalog__card:focus-visible {
-  outline: 0.2rem solid #7b6048;
+  outline: 0.2rem solid rgb(var(--color-foreground));
   outline-offset: 0.3rem;
 }
 
@@ -66,7 +67,8 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #efe7dc;
+  background: var(--dalin-surface);
+  border-radius: var(--media-radius, 0.4rem);
 }
 
 .dalin-brand-catalog__media img {
@@ -77,7 +79,7 @@
 }
 
 .dalin-brand-catalog__placeholder {
-  color: #806d5c;
+  color: var(--dalin-text-muted);
   font-size: 3.6rem;
   font-weight: 600;
 }
@@ -88,7 +90,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.8rem;
-  padding: 1.2rem 1.4rem;
+  padding: 1.2rem 0;
 }
 
 .dalin-brand-catalog__name {
@@ -100,7 +102,7 @@
 
 .dalin-brand-catalog__link {
   flex: 0 0 auto;
-  color: #705944;
+  color: var(--dalin-text-muted);
   font-size: 1.25rem;
   white-space: nowrap;
 }
@@ -129,11 +131,5 @@
 @media screen and (min-width: 1200px) {
   .dalin-brand-catalog__grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .dalin-brand-catalog__card {
-    transition: none;
   }
 }
