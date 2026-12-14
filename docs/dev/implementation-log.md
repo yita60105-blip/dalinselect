@@ -16,3 +16,18 @@
 
 **theme check**：error 1（非 MT，與基準相同）、MT 2464、warning 40（基準 40）。
 **待畫面驗證**：墨朱配色整體觀感、商品圖在 `#ECEAE5` 底盤上的白底方框問題（design-system 第 9 節 2）。
+
+## P1　全站樣式基礎
+**改動檔案**：`layout/theme.liquid`（🔒）、新增 `assets/dalin-design-system.css`、`assets/base.css`、`assets/dalin-layout-polish.css`、`sections/header.liquid`。
+
+- 1-1 `layout/theme.liquid`：只動三處——(a) viewport 加 `viewport-fit=cover`（使用者主控同意；配合 design-system.css 的 `body` 左右 `env(safe-area-inset-*)` 內距，橫向持握才不被瀏海切到；底部固定元素既有的 `env(safe-area-inset-bottom)` 現在才會真的有值，**待實機確認浮動 LINE 鈕位置**）；(b) `:root` 內用迴圈讀 `settings.color_schemes` 輸出 `--dalin-accent`（scheme-5 背景）與 `--dalin-surface`（scheme-2 背景）（用迴圈而非 `color_schemes['scheme-5']` 取值，因為迴圈寫法與檔案原有一致、確定可用）；(c) 在 `dalin-apple-rounding.css` 前載入 `dalin-design-system.css`。`render 'dalin-structured-data'`、`render 'dalin-contact-float'`、兩支 guard `<script>`、`<title>`、meta description 原封保留（行號因新增內容往後移 10 行，內容不變）。
+- 1-2 `assets/dalin-design-system.css`（新）：tokens（`--dalin-line／-line-strong／-text-muted／-status-*／-tap／-space-N／-motion-*`，依配色 class 重新宣告）、字型堆疊覆蓋（蘋方、思源、微軟正黑；粗體 600）、焦點框變數、中文排版（`line-break: strict`、`text-wrap`、`.caption` 13／14px、價格 tabular-nums 且無負字距）、手機輸入框 16px、按鈕（高 52／48、停用樣式不用 50% 透明、`:active` 88%）、選項按鈕 44px、庫存訊息樣式、商品卡（左對齊、名稱 14／15px 兩行、價格 15／16px、去除滑過上移）、徽章（售完在左下、預購／現貨在左上框線）、`card--sold-out` 圖片 60%、首頁段落細線、段落標題朱色短線、分類磚（整格連結＋CSS 箭頭；連結空白的格子改虛線外框、無箭頭、字色淡，不像可點）、商品頁手風琴細線、`prefers-reduced-motion`。
+  - 庫存訊息：讀過三支 JS，`data-state` 的值是 `checking`／`available`／`sold_out`／`unknown`（設計文件假設的四種語意對應成立）。**只對 `[data-dalin-stock-message]:not([hidden])` 加樣式，沒有對 `[hidden]` 設 display，沒有動結構／role／aria-live。** 因為 JS 用 `textContent` 寫入文字（會覆蓋內部 `<span>`），圖示與圓點用 `::before` 畫，不依賴子元素。缺貨／無法確認用「×／!」小圓徽（不用 icon-error.svg，那張是彩色圖，不能當 mask）。
+  - 這個檔案內含受保護關鍵字 `data-dalin-stock-message`（純選擇器），所以關鍵字比對多出 10 筆都在這個新檔，屬預期。
+- 1-3 `assets/base.css`：只改商品標題 `letter-spacing: -0.025em` → `0.02em`。字級由 design-system.css 覆蓋（26／34px）。
+- 1-4 `assets/dalin-layout-polish.css`：`--dalin-mobile-gutter` 1.8 → 2rem；頁首手機左右內距改用同一個變數。
+- 1-5 `sections/header.liquid`（`<style>`）：刪除選單寫死的 Microsoft JhengHei 字型；手機 `min-height` 7.15 → 5.6rem；手機 Logo 寬 6.5 → 8rem。
+
+**theme check**：error 1（非 MT，同基準）、MT 2464、warning 40。
+**未做**：手機選單抽屜 `100dvh`／`env(safe-area-inset-bottom)`（P1 清單沒列，留待畫面驗證後決定）；桌面頁首選單 15px／目前頁朱色底線（需要看過實際 header 結構，留待畫面驗證）。
+**待畫面驗證**：Logo 寬 8rem 是否合適；`viewport-fit=cover` 後 iPhone 浮動 LINE 鈕、頁首、公告列是否被瀏海或 Home 指示條擋到；系統字後 `<head>` 不再 preload Murecho；分類磚的 stretched link／虛線格視覺；商品卡名稱兩行截斷；徽章位置與既有 `component-card.css` 的 `!important` 規則是否衝突；商品頁 `.product__accordion` 選擇器是否命中。

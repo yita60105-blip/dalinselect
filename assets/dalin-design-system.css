@@ -1,0 +1,786 @@
+/*
+  Dalin Select design system — 墨朱（docs/design/design-system.md）
+  載入順序：base.css 之後、dalin-apple-rounding.css 之前（見 layout/theme.liquid）。
+  （--dalin-accent、--dalin-surface 由 theme.liquid 的 :root 輸出，這裡不重複宣告。）
+  色彩一律讀主題設定的 color_schemes（--color-foreground 等），朱色與次背景由 theme.liquid 輸出
+  --dalin-accent（scheme-5 背景）與 --dalin-surface（scheme-2 背景）。
+  區段 / section 自己的 {% stylesheet %} 與 {% style %} 會在這個檔案之後載入，
+  所以和既有規則衝突處在這裡用 `body` 前綴提高優先序，不使用 !important（既有規則已有 !important 的除外）。
+*/
+
+/* ---------------------------------------------------------------
+   1. Tokens
+   --------------------------------------------------------------- */
+:root {
+  --dalin-font-sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Helvetica Neue", Arial, sans-serif;
+  --dalin-status-ok: #2f6b3f;
+  --dalin-status-warn: #8a5a00;
+  --dalin-status-error: #8c2232;
+  --dalin-tap: 4.4rem;
+
+  --dalin-space-1: 0.4rem;
+  --dalin-space-2: 0.8rem;
+  --dalin-space-3: 1.2rem;
+  --dalin-space-4: 1.6rem;
+  --dalin-space-5: 2.4rem;
+  --dalin-space-6: 3.2rem;
+  --dalin-space-7: 4.8rem;
+  --dalin-space-8: 6.4rem;
+
+  --dalin-motion-fast: 160ms;
+  --dalin-motion-ui: 200ms;
+  --dalin-motion-enter: 280ms;
+  --dalin-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  --font-body-family: var(--dalin-font-sans);
+  --font-heading-family: var(--dalin-font-sans);
+  --font-body-weight: 400;
+  --font-body-weight-bold: 600;
+  --font-heading-weight: 600;
+
+  /* 焦點框：實心文字色 2px，外推 3px，中間留 3px 背景色間隔 */
+  --focused-base-outline: 0.2rem solid rgb(var(--color-foreground));
+  --focused-base-outline-offset: 0.3rem;
+  --focused-base-box-shadow: 0 0 0 0.3rem rgb(var(--color-background));
+}
+
+/* 這幾個 token 依「所在配色」的文字色計算，所以要在每個配色 class 上重新宣告 */
+:root,
+[class*='color-scheme-'] {
+  --dalin-line: rgba(var(--color-foreground), 0.12);
+  --dalin-line-strong: rgba(var(--color-foreground), 0.55);
+  --dalin-text-muted: rgba(var(--color-foreground), 0.68);
+  --dalin-status-pending: var(--dalin-text-muted);
+}
+
+@media screen and (min-width: 750px) {
+  :root {
+    --dalin-section-space: var(--dalin-space-8);
+  }
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* viewport-fit=cover 之後，橫向持握的 iPhone 左右要避開瀏海 */
+@supports (padding: max(0px)) {
+  body {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+.color-scheme-4 {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------------------------------------------------------------
+   2. 繁體中文排版
+   --------------------------------------------------------------- */
+body {
+  font-family: var(--dalin-font-sans);
+  line-height: 1.8;
+  letter-spacing: 0.04em;
+  line-break: strict;
+}
+
+h1,
+h2,
+h3,
+h4,
+.h0,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5 {
+  font-family: var(--dalin-font-sans);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+b,
+strong,
+.rte strong {
+  font-weight: 600;
+}
+
+p,
+.rte p {
+  text-wrap: pretty;
+}
+
+.rte,
+.collection__description,
+.product__description {
+  max-inline-size: 36em;
+}
+
+/* 取代原本負字距的標題 */
+body .product__title h1,
+body .dalin-contact-links__title,
+body .dalin-faq__title,
+body .dalin-about__title {
+  letter-spacing: 0.02em;
+}
+
+body .dalin-contact-links__title,
+body .dalin-faq__title {
+  letter-spacing: 0.04em;
+}
+
+body .product__title h1 {
+  font-size: 2.6rem;
+  line-height: 1.35;
+}
+
+@media screen and (min-width: 990px) {
+  body .product__title h1 {
+    font-size: 3.4rem;
+    line-height: 1.3;
+  }
+}
+
+/* 小字（運費說明等）：中文太小不好讀 */
+.caption {
+  font-size: 1.3rem;
+  letter-spacing: 0.04em;
+  line-height: 1.7;
+}
+
+@media screen and (min-width: 750px) {
+  .caption {
+    font-size: 1.4rem;
+  }
+}
+
+/* 價格：不用負字距，數字等寬 */
+body .price,
+body .card__information .price,
+body .product-card-wrapper .card-information > .price {
+  letter-spacing: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+body .product__info-container .price {
+  font-size: 2.4rem;
+  line-height: 1.3;
+}
+
+@media screen and (min-width: 990px) {
+  body .product__info-container .price {
+    font-size: 2.8rem;
+  }
+}
+
+/* ---------------------------------------------------------------
+   3. 表單與觸控（iPhone）
+   --------------------------------------------------------------- */
+@media screen and (max-width: 749px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='hidden']),
+  select,
+  textarea,
+  body .select__select,
+  body .field__input {
+    font-size: 1.6rem;
+  }
+}
+
+body .field__input,
+body .select__select {
+  letter-spacing: 0.02em;
+}
+
+::placeholder {
+  color: var(--dalin-text-muted);
+  opacity: 1;
+}
+
+button,
+.button,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+/* ---------------------------------------------------------------
+   4. 按鈕（4-1）
+   --------------------------------------------------------------- */
+body .button,
+body .shopify-payment-button__button--unbranded,
+body .product-form__submit {
+  min-height: 5.2rem;
+  padding-inline: 3.2rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+}
+
+@media screen and (min-width: 750px) {
+  body .button,
+  body .shopify-payment-button__button--unbranded,
+  body .product-form__submit {
+    min-height: 4.8rem;
+  }
+}
+
+/* 按下：不位移，只降透明度 */
+body .button:active,
+body .product-form__submit:active,
+body .shopify-payment-button__button--unbranded:active {
+  opacity: 0.88;
+}
+
+/* 停用（含「售完」）：不用 50% 透明，確保文字清楚 */
+body .button:disabled,
+body .button[aria-disabled='true'],
+body .button.disabled,
+body .product-form__submit[disabled],
+body .product-form__submit[aria-disabled='true'] {
+  opacity: 1;
+  cursor: not-allowed;
+  background-color: var(--dalin-surface);
+  color: var(--dalin-text-muted);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+body .button:disabled::before,
+body .button:disabled::after,
+body .button[aria-disabled='true']::before,
+body .button[aria-disabled='true']::after,
+body .product-form__submit[disabled]::before,
+body .product-form__submit[disabled]::after {
+  box-shadow: none;
+}
+
+/* 載入中的按鈕保持原樣（主題以 aria-busy／.loading 處理） */
+body .button[aria-busy='true'],
+body .button.loading {
+  opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .button--primary:hover,
+  body .product-form__submit:not([disabled]):hover {
+    background-color: rgba(var(--color-button), 0.86);
+  }
+}
+
+/* 獨立的文字連結（查看全部、繼續購物）撐到 44px 高 */
+body .title-wrapper-with-link .link,
+body .title-wrapper-with-link > a,
+body .cart__continue,
+body .cart__empty-text + a {
+  min-height: var(--dalin-tap);
+  display: inline-flex;
+  align-items: center;
+  text-underline-offset: 0.5rem;
+}
+
+/* ---------------------------------------------------------------
+   5. 輸入框、選項、數量（4-2～4-4）
+   --------------------------------------------------------------- */
+body .field__input,
+body .select__select,
+body .customer .field input {
+  border-radius: var(--inputs-radius);
+}
+
+body .product-form__input input[type='radio'] + label {
+  min-height: var(--dalin-tap);
+  min-width: 5.6rem;
+  padding: 0 1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+}
+
+body .product-form__input .form__label,
+body .product-form__input legend.form__label {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+body .product-form__input fieldset.product-form__input {
+  gap: 0.8rem;
+}
+
+body .product .quantity {
+  min-height: 4.8rem;
+}
+
+body .product .quantity__button {
+  width: var(--dalin-tap);
+  min-height: 4.8rem;
+}
+
+body .quantity__input {
+  font-size: 1.6rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------
+   6. 庫存訊息（4-7）— 只加樣式，不動結構與 JS
+   [data-dalin-stock-message] 的 data-state：checking／available／sold_out／unknown
+   不對 [hidden] 設 display。
+   --------------------------------------------------------------- */
+[data-dalin-stock-message]:not([hidden]) {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin-block: 1.2rem;
+  font-size: 1.4rem;
+  line-height: 1.6;
+  text-align: left;
+  color: rgb(var(--color-foreground));
+  animation: dalin-fade-in 150ms var(--dalin-motion-ease);
+}
+
+[data-dalin-stock-message]:not([hidden])::before {
+  content: '';
+  flex: none;
+  inline-size: 0.8rem;
+  block-size: 0.8rem;
+  border-radius: 50%;
+  background: var(--dalin-status-pending);
+  transform: translateY(-0.05em);
+}
+
+[data-dalin-stock-message][data-state='checking']:not([hidden]) {
+  color: var(--dalin-text-muted);
+}
+
+[data-dalin-stock-message][data-state='available']:not([hidden])::before {
+  background: var(--dalin-status-ok);
+}
+
+[data-dalin-stock-message][data-state='sold_out']:not([hidden]) {
+  color: var(--dalin-status-error);
+}
+
+[data-dalin-stock-message][data-state='sold_out']:not([hidden])::before,
+[data-dalin-stock-message][data-state='unknown']:not([hidden])::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.6rem;
+  block-size: 1.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #fff;
+  transform: translateY(0.1rem);
+}
+
+[data-dalin-stock-message][data-state='sold_out']:not([hidden])::before {
+  content: '\00d7';
+  background: var(--dalin-status-error);
+}
+
+[data-dalin-stock-message][data-state='unknown']:not([hidden])::before {
+  content: '!';
+  background: var(--dalin-status-warn);
+}
+
+@media screen and (min-width: 750px) {
+  [data-dalin-stock-message]:not([hidden]) {
+    font-size: 1.5rem;
+  }
+}
+
+@keyframes dalin-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* 一般錯誤容器（role="alert"） */
+body .product-form__error-message-wrapper[role='alert'] {
+  color: var(--dalin-status-error);
+  font-size: 1.4rem;
+}
+
+/* ---------------------------------------------------------------
+   7. 商品卡（4-6）與徽章（4-5）
+   --------------------------------------------------------------- */
+body .product-card-wrapper .card__inner,
+body .product-card-wrapper:hover .card__inner {
+  transform: none;
+  box-shadow: none;
+}
+
+body .product-card-wrapper .card__heading,
+body .product-card-wrapper .card-information,
+body .product-card-wrapper .card__information .card__heading,
+body .product-card-wrapper .card-information > .price {
+  text-align: left;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+body .product-card-wrapper .card__heading {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  padding: 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: rgb(var(--color-foreground));
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+body .product-card-wrapper .card > .card__content {
+  padding: 1rem 0 0 !important;
+  min-height: 0;
+}
+
+body .product-card-wrapper .card-information > .price {
+  margin-top: 0.6rem !important;
+  font-size: 1.5rem;
+  line-height: 1.4;
+}
+
+@media screen and (min-width: 750px) {
+  body .product-card-wrapper .card__heading {
+    font-size: 1.5rem;
+  }
+  body .product-card-wrapper .card-information > .price {
+    font-size: 1.6rem;
+  }
+}
+
+body .product-card-wrapper .price__container {
+  justify-content: flex-start;
+}
+
+body .product-card-wrapper .price__sale .price-item--regular,
+body .price__sale .price-item--regular {
+  font-size: 1.3rem;
+  font-weight: 400;
+  opacity: 1;
+  color: var(--dalin-text-muted);
+}
+
+/* 徽章：售完／特價在圖片左下（badge_position），預購／現貨在左上 */
+body .badge {
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 0.4rem 1rem;
+  border-radius: var(--badge-corner-radius);
+}
+
+body .product-card-wrapper .card__badge {
+  top: auto !important;
+  bottom: 0.8rem !important;
+  left: 0.8rem !important;
+}
+
+body .product-card-wrapper .card__badge .badge {
+  padding: 0.4rem 1rem;
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+body .product-card-wrapper .dalin-card-status {
+  top: 0.8rem;
+  right: auto;
+  left: 0.8rem;
+  min-height: 0;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--dalin-line-strong);
+  border-radius: 999px;
+  background: transparent;
+  box-shadow: none;
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+body .product-card-wrapper .dalin-card-status--instock,
+body .product-card-wrapper .dalin-card-status--preorder {
+  background: transparent;
+}
+
+/* 售完商品：圖片 60%，文字與價格維持全對比（class 由 card-product.liquid 加上） */
+body .card--sold-out .card__media {
+  opacity: 0.6;
+}
+
+/* 圖片底盤：商品圖放在次背景上 */
+body .product-card-wrapper .card__inner {
+  background-color: var(--dalin-surface);
+}
+
+/* ---------------------------------------------------------------
+   8. 段落節奏與標題（1-7、4-14）
+   --------------------------------------------------------------- */
+/* 首頁段落之間一條細線（與內容同寬、不貼邊） */
+[data-template='index'] > .shopify-section:not(:first-child) {
+  position: relative;
+}
+
+[data-template='index'] > .shopify-section:not(:first-child)::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(calc(100% - 2 * var(--dalin-mobile-gutter, 2rem)), 110rem);
+  height: 1px;
+  background: var(--dalin-line);
+  pointer-events: none;
+}
+
+@media screen and (min-width: 750px) {
+  [data-template='index'] > .shopify-section:not(:first-child)::before {
+    width: min(calc(100% - 10rem), 110rem);
+  }
+}
+
+/* 段落標題：左對齊，前綴朱色短線 */
+body .collection__title .title,
+body .multicolumn .title,
+body .related-products__heading,
+body .dalin-shopping-flow__heading,
+body .dalin-faq__title,
+body .dalin-contact-links__title {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  text-align: left;
+  font-size: 2.2rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+}
+
+body .collection__title .title::before,
+body .multicolumn .title::before,
+body .related-products__heading::before,
+body .dalin-shopping-flow__heading::before,
+body .dalin-faq__title::before,
+body .dalin-contact-links__title::before {
+  content: '';
+  flex: none;
+  inline-size: 1.4rem;
+  block-size: 0.2rem;
+  background: var(--dalin-accent);
+}
+
+@media screen and (min-width: 750px) {
+  body .collection__title .title,
+  body .multicolumn .title,
+  body .related-products__heading,
+  body .dalin-shopping-flow__heading,
+  body .dalin-faq__title,
+  body .dalin-contact-links__title {
+    font-size: 2.8rem;
+  }
+}
+
+body .collection__title,
+body .multicolumn .title-wrapper-with-link {
+  text-align: left;
+  margin-bottom: var(--dalin-space-5);
+}
+
+@media screen and (min-width: 750px) {
+  body .collection__title,
+  body .multicolumn .title-wrapper-with-link {
+    margin-bottom: var(--dalin-space-6);
+  }
+}
+
+/* 「查看全部」：靠右、基線對齊 */
+body .title-wrapper-with-link .link,
+body .collection__view-all a {
+  font-size: 1.5rem;
+}
+
+/* ---------------------------------------------------------------
+   9. 分類磚（首頁 home-categories，4-9）
+   --------------------------------------------------------------- */
+body .multicolumn .multicolumn-list {
+  row-gap: var(--dalin-space-3);
+}
+
+body .multicolumn .multicolumn-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+}
+
+body .multicolumn .multicolumn-card__info {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--dalin-space-3);
+  min-height: 6.4rem;
+  padding: 0 var(--dalin-space-4);
+  background: var(--dalin-surface);
+  border-radius: var(--text-boxes-radius, 0.4rem);
+}
+
+@media screen and (min-width: 750px) {
+  body .multicolumn .multicolumn-card__info {
+    min-height: 8.8rem;
+  }
+}
+
+body .multicolumn .multicolumn-card__info h3 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  text-align: left;
+}
+
+@media screen and (min-width: 750px) {
+  body .multicolumn .multicolumn-card__info h3 {
+    font-size: 1.7rem;
+  }
+}
+
+/* 連結撐滿整格（stretched link），文字只留給讀屏軟體，箭頭用 CSS 畫 */
+body .multicolumn .multicolumn-card__info a.link {
+  position: static;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  line-height: 0;
+  text-decoration: none;
+  color: var(--dalin-text-muted);
+}
+
+body .multicolumn .multicolumn-card__info a.link .svg-wrapper {
+  display: none;
+}
+
+body .multicolumn .multicolumn-card__info a.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+body .multicolumn .multicolumn-card__info a.link::before {
+  content: '\2192';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: var(--dalin-space-4);
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--dalin-text-muted);
+}
+
+/* 沒有連結（尚未設定）的分類：看起來不能點 */
+body .multicolumn .multicolumn-card__info:has(a.link:not([href])) {
+  background: transparent;
+  outline: 1px dashed var(--dalin-line-strong);
+  outline-offset: -1px;
+  color: var(--dalin-text-muted);
+}
+
+body .multicolumn .multicolumn-card__info a.link:not([href])::before {
+  content: none;
+}
+
+body .multicolumn .multicolumn-card__info a.link:not([href])::after {
+  content: none;
+}
+
+body .multicolumn .multicolumn-card__info:has(a.link:not([href])) h3 {
+  color: var(--dalin-text-muted);
+  font-weight: 400;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body .multicolumn .multicolumn-card__info:has(a.link[href]):hover {
+    background-image: linear-gradient(rgba(var(--color-foreground), 0.06), rgba(var(--color-foreground), 0.06));
+  }
+}
+
+body .multicolumn .multicolumn-card__info:has(a.link[href]:active) {
+  opacity: 0.88;
+}
+
+body .multicolumn .multicolumn-card__info:has(a.link:focus-visible) {
+  outline: var(--focused-base-outline);
+  outline-offset: var(--focused-base-outline-offset);
+}
+
+body .multicolumn .multicolumn-card__info a.link:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* 有圖片時：圖在上、名稱在下，不加底色 */
+body .multicolumn .multicolumn-card__image-wrapper + .multicolumn-card__info {
+  background: transparent;
+  padding-inline: 0;
+  min-height: 4.8rem;
+}
+
+/* ---------------------------------------------------------------
+   10. 手風琴（商品頁 product-disclosures，4-13）
+   --------------------------------------------------------------- */
+body .product__accordion .accordion__title,
+body .product__accordion summary {
+  min-height: 5.6rem;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+body .product__accordion.accordion {
+  border-top: 1px solid var(--dalin-line);
+  border-bottom: 0;
+}
+
+body .product__accordion.accordion:last-of-type {
+  border-bottom: 1px solid var(--dalin-line);
+}
+
+/* ---------------------------------------------------------------
+   11. 動態：降低動態偏好
+   --------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  [data-dalin-stock-message]:not([hidden]) {
+    animation: none;
+  }
+  body .button,
+  body .product-form__submit,
+  body .multicolumn .multicolumn-card__info,
+  body .product-card-wrapper .card__inner {
+    transition: none !important;
+    transform: none !important;
+  }
+}

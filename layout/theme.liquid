@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
 
@@ -199,6 +199,15 @@
         --popup-shadow-vertical-offset: {{ settings.popup_shadow_vertical_offset }}px;
         --popup-shadow-blur-radius: {{ settings.popup_shadow_blur }}px;
 
+        {%- comment -%} Dalin：朱色（scheme-5 背景）與次背景（scheme-2 背景），使用者在編輯器改配色即可統一調整 {%- endcomment -%}
+        {%- for scheme in settings.color_schemes -%}
+          {%- if scheme.id == 'scheme-5' -%}
+        --dalin-accent: {{ scheme.settings.background }};
+          {%- elsif scheme.id == 'scheme-2' -%}
+        --dalin-surface: {{ scheme.settings.background }};
+          {%- endif -%}
+        {%- endfor -%}
+
         --drawer-border-width: {{ settings.drawer_border_thickness }}px;
         --drawer-border-opacity: {{ settings.drawer_border_opacity | divided_by: 100.0 }};
         --drawer-shadow-opacity: {{ settings.drawer_shadow_opacity | divided_by: 100.0 }};
@@ -326,6 +335,7 @@
         document.documentElement.classList.add('shopify-design-mode');
       }
     </script>
+    {{ 'dalin-design-system.css' | asset_url | stylesheet_tag }}
     {{ 'dalin-apple-rounding.css' | asset_url | stylesheet_tag }}
   </head>
 
