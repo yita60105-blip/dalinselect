@@ -1,0 +1,221 @@
+{% doc %}
+Renders Dalin Select JSON-LD structured data for the homepage, brand, contact, proxy service, Ichiban Kuji service, and FAQ pages.
+{% enddoc %}
+
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "OnlineStore",
+          "@id": {{ shop.url | append: '/#store' | json }},
+          "name": "Dalin Select",
+          "url": {{ shop.url | json }},
+          "sameAs": [
+            "https://www.instagram.com/dalin_select/",
+            "https://line.me/R/ti/p/@585jqdil"
+          ],
+          "description": "Dalin Select 是面向台灣客人的日本代購品牌，提供日本服飾、食品、生活用品、日本限定商品、Mercari 日本代購與日本一番賞社群代抽，並由日本端協助處理商品與寄送台灣。",
+          "areaServed": {
+            "@type": "Country",
+            "name": "Taiwan"
+          },
+          "currenciesAccepted": "TWD",
+          "availableLanguage": [
+            "zh-TW"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ shop.url | append: '/#website' | json }},
+          "url": {{ shop.url | json }},
+          "name": "Dalin Select",
+          "publisher": {
+            "@id": {{ shop.url | append: '/#store' | json }}
+          },
+          "inLanguage": "zh-TW"
+        }
+      ]
+    }
+  </script>
+{%- elsif request.page_type == 'page' and page.handle == 'about-dalin-select' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AboutPage",
+      "@id": {{ canonical_url | append: '#about' | json }},
+      "url": {{ canonical_url | json }},
+      "name": {{ page.title | json }},
+      "inLanguage": "zh-TW",
+      "mainEntity": {
+        "@type": "OnlineStore",
+        "@id": {{ shop.url | append: '/#store' | json }},
+        "name": "Dalin Select",
+        "url": {{ shop.url | json }},
+        "sameAs": [
+          "https://www.instagram.com/dalin_select/",
+          "https://line.me/R/ti/p/@585jqdil"
+        ],
+        "areaServed": {
+          "@type": "Country",
+          "name": "Taiwan"
+        }
+      }
+    }
+  </script>
+{%- elsif request.page_type == 'page' and page.handle == 'contact' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "@id": {{ canonical_url | append: '#contact' | json }},
+      "url": {{ canonical_url | json }},
+      "name": {{ page.title | json }},
+      "inLanguage": "zh-TW",
+      "about": {
+        "@type": "OnlineStore",
+        "@id": {{ shop.url | append: '/#store' | json }},
+        "name": "Dalin Select",
+        "url": {{ shop.url | json }}
+      }
+    }
+  </script>
+{%- elsif request.page_type == 'page' and page.handle == 'japan-proxy-shopping' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": {{ canonical_url | append: '#service' | json }},
+      "name": "Dalin Select 日本代購服務",
+      "url": {{ canonical_url | json }},
+      "serviceType": "日本代購",
+      "provider": {
+        "@type": "OnlineStore",
+        "@id": {{ shop.url | append: '/#store' | json }},
+        "name": "Dalin Select",
+        "url": {{ shop.url | json }}
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Taiwan"
+      },
+      "description": "提供台灣客人日本服飾、食品、生活用品、日本限定商品與 Mercari 商品代購，並由日本端處理後寄送台灣。"
+    }
+  </script>
+{%- elsif request.page_type == 'page' and page.handle == 'ichiban-kuji' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": {{ canonical_url | append: '#service' | json }},
+      "name": "Dalin Select 日本一番賞社群代抽・代購",
+      "url": {{ canonical_url | json }},
+      "serviceType": "日本一番賞社群代抽・代購",
+      "provider": {
+        "@type": "OnlineStore",
+        "@id": {{ shop.url | append: '/#store' | json }},
+        "name": "Dalin Select",
+        "url": {{ shop.url | json }}
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Taiwan"
+      },
+      "inLanguage": "zh-TW",
+      "description": "Dalin Select 提供面向台灣客人的日本一番賞社群代抽與代購服務。參加前需查看當期社群公告與完整規則，活動價格、抽數、前金、選號、小賞分配、最後賞與開獎方式依每檔活動更新。"
+    }
+  </script>
+{%- elsif request.page_type == 'page' and page.handle == 'japan-proxy-faq' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "@id": {{ canonical_url | append: '#faq' | json }},
+      "url": {{ canonical_url | json }},
+      "inLanguage": "zh-TW",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Dalin Select 是什麼？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dalin Select 是以台灣客人為主要服務對象的日本代購品牌，協助整理日本商品資訊、購買條件與日本寄送台灣流程。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以代購哪些日本商品？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "目前網站以日本服飾、食品、生活用品與日本限定商品為主，也提供 Mercari 日本代購。實際是否能代購會依商品庫存、尺寸、保存方式與相關寄送規定確認。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以代購 Mercari 日本商品嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。可使用 Dalin Select 的 Mercari 日本代購報價頁確認報價與商品狀態，實際能否購買以 Mercari 當下商品狀態為準。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "可以參加日本一番賞社群代抽嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以。Dalin Select 的一番賞代抽主要透過 LINE 社群進行，可先查看一番賞社群代抽頁，再加入社群確認目前開放中的活動與當期規則。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "一番賞代抽規則都是固定的嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不是。每檔一番賞的價格、抽數、前金、選號方式、小賞分配、最後賞與開獎方式都可能不同，應以當期社群最新公告為準。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "日本代購價格怎麼確認？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "網站已上架商品會直接顯示新台幣價格，其他代購商品則依日本商品價格、購買條件與實際寄送方式確認。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "商品怎麼從日本寄到台灣？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "商品在日本端完成購買與到貨後，依商品尺寸、重量、種類與物流條件安排寄送台灣。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "網站沒有我想買的商品怎麼辦？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "可以透過 Dalin Select 聯絡頁面提供商品名稱、日本官方頁面或商品連結，再依商品狀況確認是否能代購。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "代購大約多久會到？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "到貨時間會受到日本店家出貨、預購發售時間、日本國內配送、國際物流與通關狀況影響，因此不同商品會有不同時程。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dalin Select 有哪些官方聯絡管道？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dalin Select 的公開官方管道包含 Instagram @dalin_select 與官方 LINE；一番賞代抽則可由一番賞服務頁進入 LINE 社群。"
+          }
+        }
+      ]
+    }
+  </script>
+{%- endif -%}

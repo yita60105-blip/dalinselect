@@ -1,0 +1,122 @@
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign page_heading = page.title
+  assign page_body = page.content
+  if page.handle == 'ichiban-kuji' or page.handle == '購買須知'
+    assign trimmed_body = page_body | strip
+    assign opening_tag = trimmed_body | slice: 0, 4
+    if opening_tag == '<h1>' and trimmed_body contains '</h1>'
+      assign inline_heading = trimmed_body | split: '</h1>' | first | append: '</h1>'
+      assign page_body = page_body | remove_first: inline_heading
+    endif
+  endif
+  if routes.root_url != '/'
+    assign locale_root = routes.root_url | append: '/' | replace_first: '//', '/'
+    assign localized_pages = 'href="' | append: locale_root | append: 'pages/'
+    assign localized_collections = 'href="' | append: locale_root | append: 'collections/'
+    assign page_body = page_body | replace: 'href="/pages/', localized_pages | replace: 'href="/collections/', localized_collections
+  endif
+  if page.handle == 'ichiban-kuji'
+    assign invite_marker = '<p><a href="https://line.me/ti/g2/'
+    if page_body contains invite_marker
+      assign invite_suffix = page_body | split: invite_marker | last | split: '"' | first
+      assign group_url = invite_suffix | prepend: 'https://line.me/ti/g2/'
+    endif
+  elsif page.handle == 'contact'
+    assign page_heading = 'dalin.page.contact_heading' | t
+
+  endif
+-%}
+
+<div class="page-width page-width--narrow section-{{ section.id }}-padding">
+  <h1 class="main-page-title page-title h0{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    {{ page_heading | escape_once }}
+  </h1>
+  <div class="rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+    {%- if page.handle == 'ichiban-kuji' and group_url != blank -%}
+      <p>{{ 'dalin.page.community_intro' | t | escape_once }}</p>
+      <p><a class="button dalin-page-service-action" href="{{ group_url }}" target="_blank" rel="noopener">{{ 'dalin.page.join_community' | t | escape_once }}</a></p>
+    {%- elsif page.handle == 'japan-proxy-shopping' -%}
+      <nav class="dalin-page-service-links" aria-label="{{ 'dalin.page.service_links' | t | escape_once }}">
+        <a class="button button--secondary dalin-page-service-action" href="{{ pages['mercari-quote'].url }}">{{ 'dalin.page.mercari' | t | escape_once }}</a>
+        <a class="button button--secondary dalin-page-service-action" href="{{ pages['ichiban-kuji'].url }}">{{ 'dalin.page.ichiban' | t | escape_once }}</a>
+        <a class="button button--secondary dalin-page-service-action" href="{{ pages['contact'].url }}">{{ 'dalin.page.request' | t | escape_once }}</a>
+      </nav>
+    {%- endif -%}
+    {{ page_body }}
+  </div>
+</div>
+
+{% stylesheet %}
+  .dalin-page-service-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .rte a.dalin-page-service-action {
+    text-decoration: none;
+  }
+
+  .rte a.dalin-page-service-action:not(.button--secondary) {
+    --color-button: 109, 76, 55;
+    --color-button-text: 255, 250, 243;
+    background-color: #6d4c37;
+    color: #fffaf3;
+  }
+
+  .rte a.dalin-page-service-action:not(.button--secondary):hover {
+    background-color: #583b29;
+    color: #fffaf3;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.main-page.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ]
+}
+{% endschema %}

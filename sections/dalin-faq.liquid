@@ -1,0 +1,49 @@
+{{ 'dalin-faq.css' | asset_url | stylesheet_tag }}
+<section class="dalin-faq-section{% if section.settings.full_page %} dalin-faq-section--full{% endif %}" aria-labelledby="faq-title-{{ section.id }}">
+  <div class="page-width"><div class="dalin-faq">
+    <div class="dalin-faq__intro">
+      {% if section.settings.full_page %}<h1 id="faq-title-{{ section.id }}" class="dalin-faq__title">{{ section.settings.heading | escape }}</h1>{% else %}<h2 id="faq-title-{{ section.id }}" class="dalin-faq__title">{{ section.settings.heading | escape }}</h2>{% endif %}
+      {% if section.settings.intro != blank %}<p class="dalin-faq__description">{{ section.settings.intro | escape }}</p>{% endif %}
+    </div>
+    {% assign previous_category = '' %}
+    {% for block in section.blocks %}
+      {% if forloop.first or block.settings.category != previous_category %}
+        {% unless forloop.first %}</div>{% endunless %}
+        {% if block.settings.category != blank %}<h2 class="dalin-faq__category">{{ block.settings.category | escape }}</h2>{% endif %}
+        <div class="dalin-faq__list">
+      {% endif %}
+      <details class="dalin-faq__item" {{ block.shopify_attributes }}>
+        <summary class="dalin-faq__question"><span class="dalin-faq__question-text">{{ block.settings.question | escape }}</span><span class="dalin-faq__toggle" aria-hidden="true"><span></span></span></summary>
+        <div class="dalin-faq__answer rte">{{ block.settings.answer }}</div>
+      </details>
+      {% assign previous_category = block.settings.category %}
+      {% if forloop.last %}</div>{% endif %}
+    {% endfor %}
+    {% liquid
+      assign faq_link = section.settings.link_url
+      assign link_prefix = faq_link | slice: 0, 7
+      if link_prefix == '/pages/'
+        assign faq_link = routes.root_url | append: faq_link | replace_first: '//', '/'
+      endif
+    %}
+    {% if faq_link != blank and section.settings.link_label != blank %}<div class="dalin-faq__footer"><a class="dalin-faq__link" href="{{ faq_link | escape }}">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a></div>{% endif %}
+  </div></div>
+</section>
+{% schema %}
+{
+  "name":"Dalin Select FAQ",
+  "settings":[
+    {"type":"text","id":"heading","label":"標題","default":"常見問題"},
+    {"type":"textarea","id":"intro","label":"介紹"},
+    {"type":"checkbox","id":"full_page","label":"完整 FAQ 頁面","default":false},
+    {"type":"text","id":"link_label","label":"連結文字"},
+    {"type":"url","id":"link_url","label":"連結"}
+  ],
+  "blocks":[{"type":"faq","name":"FAQ 項目","settings":[
+    {"type":"text","id":"category","label":"分類"},
+    {"type":"text","id":"question","label":"問題"},
+    {"type":"richtext","id":"answer","label":"回答"}
+  ]}],
+  "presets":[{"name":"Dalin Select FAQ"}]
+}
+{% endschema %}

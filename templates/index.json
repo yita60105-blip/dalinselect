@@ -1,0 +1,307 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero-slideshow": {
+      "type": "slideshow",
+      "blocks": {
+        "slide-0": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/dalin-japan-proxy-hero-20261109.jpg",
+            "image_overlay_opacity": 0,
+            "dalin_eyebrow": "日本在地選品",
+            "dalin_heading_line_1": "日本好物代購",
+            "dalin_heading_line_2": "",
+            "heading": "",
+            "heading_size": "h1",
+            "subheading": "精選日本商品・在地代購・安心收貨",
+            "button_label": "開始選購商品",
+            "link": "/collections/all",
+            "dalin_secondary_button_label": "加入 LINE 諮詢代購",
+            "dalin_secondary_link": "https://line.me/R/ti/p/@585jqdil",
+            "button_style_secondary": false,
+            "show_text_box": false,
+            "box_align": "middle-left",
+            "text_alignment": "left",
+            "text_alignment_mobile": "left",
+            "color_scheme": "scheme-1"
+          }
+        }
+      },
+      "block_order": [
+        "slide-0"
+      ],
+      "custom_css": [
+        ".slider-button--prev,.slider-button--next,.slideshow__autoplay {display: none !important;}",
+        ".slideshow__controls {justify-content: center !important;}",
+        ".slider-counter {margin: 0 !important; min-width: auto !important;}",
+        ".slideshow__media {background: #fbf7f1 !important;}",
+        ".slideshow__media img {object-fit: contain !important;}"
+      ],
+      "settings": {
+        "layout": "full_bleed",
+        "slide_height": "small",
+        "slider_visual": "dots",
+        "auto_rotate": false,
+        "change_slides_speed": 5,
+        "image_behavior": "none",
+        "dalin_proxy_hero_enabled": false,
+        "dalin_brand_hero_enabled": true,
+        "dalin_show_trust_row": false,
+        "show_text_below": false,
+        "accessibility_info": "Dalin Select 日本好物，從日本帶回台灣",
+        "dalin_mobile_media_position": "top"
+      }
+    },
+    "home-services": {
+      "type": "dalin-service-cards",
+      "blocks": {
+        "service-mercari": {
+          "type": "service",
+          "settings": {
+            "illustration": "mercari",
+            "title": "Mercari 日本代購",
+            "description": "貼上商品連結，自動報價，立即下單",
+            "link_label": "立即使用",
+            "link": "/pages/mercari-quote"
+          }
+        },
+        "service-ichiban": {
+          "type": "service",
+          "settings": {
+            "illustration": "ichiban",
+            "title": "一番賞代抽",
+            "description": "查看最新一番賞資訊與代抽服務",
+            "link_label": "查看詳情",
+            "link": "/pages/ichiban-kuji"
+          }
+        },
+        "service-wish": {
+          "type": "service",
+          "settings": {
+            "illustration": "wishlist",
+            "title": "許願代購",
+            "description": "找不到的日本商品，也可以提交代購需求",
+            "link_label": "提出需求",
+            "link": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "service-mercari",
+        "service-wish",
+        "service-ichiban"
+      ],
+      "settings": {
+        "heading": "代購服務",
+        "show_heading": true,
+        "show_illustrations": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "home-categories": {
+      "type": "multicolumn",
+      "blocks": {
+        "category-food": {
+          "type": "column",
+          "settings": {
+            "title": "食品零食",
+            "text": "",
+            "link_label": "瀏覽食品零食",
+            "link": "/collections/食品"
+          }
+        },
+        "category-drinks": {
+          "type": "column",
+          "settings": {
+            "title": "日本好物",
+            "text": "",
+            "link_label": "瀏覽日本好物",
+            "link": ""
+          }
+        },
+        "category-jam": {
+          "type": "column",
+          "settings": {
+            "title": "衣服",
+            "text": "",
+            "link_label": "瀏覽衣服",
+            "link": "/collections/服飾"
+          }
+        },
+        "category-gifts": {
+          "type": "column",
+          "settings": {
+            "title": "全部商品",
+            "text": "",
+            "link_label": "瀏覽全部商品",
+            "link": "/collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "category-food",
+        "category-drinks",
+        "category-jam",
+        "category-gifts"
+      ],
+      "custom_css": [],
+      "settings": {
+        "title": "商品分類",
+        "subtitle": "",
+        "heading_size": "h2",
+        "image_width": "full",
+        "image_ratio": "square",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "all-products": {
+      "type": "featured-collection",
+      "custom_css": [],
+      "settings": {
+        "collection": "dalin-select-首頁精選",
+        "products_to_show": 8,
+        "title": "精選商品",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "subtitle",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "link",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "dalin-shopping-flow": {
+      "type": "dalin-shopping-flow",
+      "settings": {
+        "heading": "購物流程",
+        "step_1_title": "選擇商品",
+        "step_1_text": "選擇網站商品，或貼上代購連結。",
+        "step_2_title": "確認並付款",
+        "step_2_text": "確認商品與價格後完成付款。我們收到訂單後，會再次確認日本端庫存，再安排採購。",
+        "step_3_title": "採購與寄送",
+        "step_3_text": "完成採購後，我們會安排商品寄送。",
+        "reassurance": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 48
+      }
+    },
+    "dalin-faq": {
+      "type": "dalin-faq",
+      "blocks": {
+        "faq_11": {
+          "type": "faq",
+          "settings": {
+            "category": "",
+            "question": "商品大約多久到台灣？",
+            "answer": "<p><strong>一般商品</strong>自採購完成後，預計約 7 到 21 個工作日抵台，抵台後再安排台灣境內配送。實際時間可能受日本連假、國際物流及海關影響。</p><p><strong>預購商品：</strong> 依日本官方發售及出貨時間為準，商品發售不代表立即抵台，需待官方出貨後再加上國際運送時間。如遇延期發售或延遲出貨，到貨時間將順延。</p>"
+          }
+        },
+        "faq_7": {
+          "type": "faq",
+          "settings": {
+            "category": "",
+            "question": "商品價格包含國際運費嗎？",
+            "answer": "<p><strong>一般上架商品：</strong> 價格已含日本至台灣的國際運費。</p><p><strong>代購服務：</strong> Mercari 等按重量計費的代購，國際運費另計。</p><p><strong>一番賞</strong>每檔公告價格均包含日本至台灣的國際運費，抽到大賞也不需另補國際運費。台灣境內寄送費另計，金額依當期公告及包裹尺寸確認。如有例外，會在開放登記前於該檔社群公告中說明。</p>"
+          }
+        },
+        "faq_intl_shipping_20261023": {
+          "type": "faq",
+          "settings": {
+            "category": "",
+            "question": "國際運費如何計算？",
+            "answer": "<p>Mercari 代購的國際運費，會在商品抵達台灣並完成包裝後另行計算，實際金額以補款通知為準。其他按重量計費的代購，會在商品抵達日本集運處並確認重量後另計。</p>"
+          }
+        },
+        "faq_9": {
+          "type": "faq",
+          "settings": {
+            "category": "",
+            "question": "台灣運費如何計算？",
+            "answer": "<p>一般網站訂單每筆收取一次台灣配送費：7-ELEVEN 門市取貨 NT$60，郵局宅配 NT$120。</p><p>一番賞社群寄送費用依當期公告與包裹尺寸確認。</p>"
+          }
+        },
+        "faq_5": {
+          "type": "faq",
+          "settings": {
+            "category": "",
+            "question": "網站沒有的商品可以許願嗎？",
+            "answer": "<p>當然可以！歡迎私訊提供商品資訊，我們會協助尋找及報價。</p>"
+          }
+        },
+        "faq_4": {
+          "type": "faq",
+          "settings": {
+            "category": "",
+            "question": "下單後商品缺貨怎麼辦？",
+            "answer": "<p>若遇日本商品缺貨，我們會主動聯繫您，協助確認後續處理方式。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_11",
+        "faq_7",
+        "faq_intl_shipping_20261023",
+        "faq_9",
+        "faq_5",
+        "faq_4"
+      ],
+      "settings": {
+        "heading": "常見問題",
+        "intro": "",
+        "full_page": false,
+        "link_label": "查看完整 FAQ",
+        "link_url": "/pages/japan-proxy-faq"
+      }
+    },
+    "home-search": {
+      "type": "dalin-home-search",
+      "settings": {
+        "placeholder": "搜尋商品名稱、品牌",
+        "color_scheme": "scheme-1",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    }
+  },
+  "order": [
+    "hero-slideshow",
+    "home-search",
+    "home-categories",
+    "all-products",
+    "home-services",
+    "dalin-shopping-flow",
+    "dalin-faq"
+  ]
+}

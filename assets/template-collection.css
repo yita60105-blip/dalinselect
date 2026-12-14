@@ -1,0 +1,226 @@
+@media screen and (max-width: 749px) {
+  .collection .grid__item:only-child {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
+@media screen and (max-width: 989px) {
+  .collection .slider.slider--tablet {
+    margin-bottom: 1.5rem;
+  }
+}
+
+.collection .loading-overlay {
+  position: absolute;
+  z-index: 1;
+  width: 1.8rem;
+}
+
+@media screen and (max-width: 749px) {
+  .collection .loading-overlay {
+    top: 0;
+    right: 0;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .collection .loading-overlay {
+    left: 0;
+  }
+}
+
+.collection .loading-overlay {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  width: 100%;
+  padding: 0 1.5rem;
+  opacity: 0.7;
+}
+
+@media screen and (min-width: 750px) {
+  .collection .loading-overlay {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+}
+
+.collection.loading .loading-overlay {
+  display: block;
+}
+
+.collection--empty .title-wrapper {
+  margin-top: 10rem;
+  margin-bottom: 15rem;
+}
+
+@media screen and (max-width: 989px) {
+  .collection .slider--tablet.product-grid {
+    scroll-padding-left: 1.5rem;
+  }
+}
+
+.collection__description > * {
+  margin: 0;
+}
+
+.collection__title.title-wrapper {
+  margin-bottom: 2.5rem;
+}
+
+.collection__title .title:not(:only-child) {
+  margin-bottom: 1rem;
+}
+
+@media screen and (min-width: 990px) {
+  .collection__title--desktop-slider .title {
+    margin-bottom: 2.5rem;
+  }
+
+  .collection__title.title-wrapper--self-padded-tablet-down {
+    padding: 0 5rem;
+  }
+
+  .collection slider-component:not(.page-width-desktop) {
+    padding: 0;
+  }
+
+  .collection--full-width slider-component:not(.slider-component-desktop) {
+    padding: 0 1.5rem;
+    max-width: none;
+  }
+}
+
+.collection__view-all a:not(.link) {
+  margin-top: 1rem;
+}
+
+/* Dalin Select collection navigation — scoped and consolidated */
+main[data-template='collection'] .dalin-collection-nav {
+  margin-bottom: 1.8rem;
+}
+
+main[data-template='collection'] .dalin-collection-nav__scroll {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.2rem 0;
+}
+
+main[data-template='collection'] .dalin-collection-nav__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+main[data-template='collection'] .dalin-collection-nav__link {
+  flex: 0 0 auto;
+  padding: 0.8rem 1.4rem;
+  border: 0.1rem solid transparent;
+  border-radius: 999px;
+  color: rgb(var(--color-foreground));
+  font-size: 1.35rem;
+  line-height: 1.4;
+  text-decoration: none;
+  background: rgba(var(--color-foreground), 0.035);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+main[data-template='collection'] .dalin-collection-nav__link.is-active {
+  border-color: transparent;
+  color: rgb(var(--color-foreground));
+  background: rgba(151, 111, 79, 0.13);
+  font-weight: 600;
+}
+
+main[data-template='collection'] .dalin-collection-nav__link--status {
+  font-weight: 500;
+}
+
+main[data-template='collection'] .dalin-collection-nav__divider {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  main[data-template='collection'] .dalin-collection-nav {
+    margin-bottom: 1.4rem;
+  }
+
+  main[data-template='collection'] .dalin-collection-nav__scroll {
+    gap: 0.55rem;
+    margin-right: -1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  main[data-template='collection'] .dalin-collection-nav__link {
+    padding: 0.72rem 1.15rem;
+    font-size: 1.3rem;
+  }
+
+  main[data-template='collection'] .product-grid-container {
+    margin-top: 1rem;
+  }
+}
+
+/* === Dalin Select product grid layout v3 === */
+.product-grid {
+  --grid-desktop-horizontal-spacing: 2.2rem;
+  --grid-desktop-vertical-spacing: 3.4rem;
+  --grid-mobile-horizontal-spacing: 1.2rem;
+  --grid-mobile-vertical-spacing: 2.6rem;
+  align-items: stretch;
+}
+
+.product-grid:not(.slider) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.2rem !important;
+  row-gap: 2.6rem !important;
+}
+
+.product-grid:not(.slider) > .grid__item {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  flex: none !important;
+}
+
+.product-grid > .grid__item > product-component,
+.product-grid > .grid__item product-component,
+.product-grid > .grid__item .card-wrapper {
+  width: 100% !important;
+  min-width: 0;
+}
+
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .product-grid:not(.slider) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 1.8rem !important;
+    row-gap: 3rem !important;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .product-grid:not(.slider) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 2.2rem !important;
+    row-gap: 3.4rem !important;
+  }
+}
+
+.collection .product-grid-container {
+  margin-top: 1.4rem;
+}
+
+@media screen and (max-width: 749px) {
+  .collection .product-grid-container {
+    margin-top: 0.8rem;
+  }
+}
+/* === End Dalin Select product grid layout v3 === */

@@ -1,0 +1,38 @@
+/* Dalin Select layout polish — mobile-first spacing + alignment */
+@media screen and (max-width: 749px) {
+  :root { --dalin-mobile-gutter: 2rem; }
+  .header.page-width { padding-left: var(--dalin-mobile-gutter) !important; padding-right: var(--dalin-mobile-gutter) !important; }
+  .content-for-layout .page-width { padding-left: var(--dalin-mobile-gutter) !important; padding-right: var(--dalin-mobile-gutter) !important; }
+  .section-collection-list .page-width { padding-left: var(--dalin-mobile-gutter) !important; padding-right: var(--dalin-mobile-gutter) !important; }
+  .section-collection-list .collection-list:not(.slider) { padding-left: 0 !important; padding-right: 0 !important; }
+  .dalin-home-service.page-width { padding-left: var(--dalin-mobile-gutter) !important; padding-right: var(--dalin-mobile-gutter) !important; }
+  .dalin-home-service__inner { padding: 1.65rem 1.45rem !important; }
+  .dalin-about-section { padding-top: .35rem !important; padding-bottom: 2.4rem !important; }
+  .dalin-faq-section { padding-top: .35rem !important; padding-bottom: 2.4rem !important; }
+  .collection__title, .title-wrapper-with-link { margin-bottom: 1.15rem !important; }
+}
+@media screen and (min-width: 750px) {
+  .dalin-about-section, .dalin-faq-section { padding-bottom: 3.4rem; }
+}
+/* Header refinements scoped to the existing header */
+@media screen and (min-width: 990px) {
+  .section-header .header { padding-top: 1.4rem !important; padding-bottom: 1.4rem !important; }
+  .section-header .header--middle-left { column-gap: 1.4rem; }
+  .section-header .header__inline-menu > .list-menu--inline { gap: 1rem; }
+  .section-header .header__inline-menu > .list-menu--inline > li > .list-menu__item,
+  .section-header .header__inline-menu summary.list-menu__item { padding: 0.35rem 0.15rem; }
+  .section-header .header__icons { gap: 0.15rem; padding-right: 0; }
+  .section-header .header__icon--cart { margin-right: -0.4rem; }
+  .section-header .header__inline-menu .list-menu__item--link { transition: color 160ms ease; text-decoration-thickness: 0.1rem; text-underline-offset: 0.45rem; }
+  .section-header .header__inline-menu .list-menu__item--link:hover { color: rgba(var(--color-foreground), 0.68); text-decoration-thickness: 0.1rem; }
+  .section-header .header__inline-menu header-menu > details > summary::marker {
+    content: '';
+  }
+  .section-header .header__inline-menu header-menu > details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .section-header .header__inline-menu header-menu > details > summary .icon-caret {
+    display: none;
+  }
+
+}

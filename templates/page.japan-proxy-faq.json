@@ -1,0 +1,76 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "faq": {
+      "type": "dalin-faq",
+      "blocks": {
+        "faq_01": {
+          "type": "faq",
+          "settings": {
+            "question": "Dalin Select 是現貨販售還是日本代購？",
+            "answer": "<p>Dalin Select 主要提供日本商品代購服務，部分商品需於日本端完成採購後再安排寄送。完成下單與付款，即代表同意依代購流程進行採購。</p>"
+          }
+        },
+        "faq_02": {
+          "type": "faq",
+          "settings": {
+            "question": "商品價格與匯率會變動嗎？",
+            "answer": "<p>會。日本商品價格與匯率可能隨時間變動，實際金額以報價或下單當下顯示的價格為準。</p>"
+          }
+        },
+        "faq_03": {
+          "type": "faq",
+          "settings": {
+            "question": "付款方式有哪些？",
+            "answer": "<p>代購商品原則上需先完成付款後才會安排採購。目前可使用國泰銀行轉帳，實際付款資訊請以下單頁面或客服提供內容為準。</p>"
+          }
+        },
+        "faq_04": {
+          "type": "faq",
+          "settings": {
+            "question": "如果日本當地缺貨怎麼辦？",
+            "answer": "<p>若遇日本當地缺貨、停售或其他原因無法購得，會取消該筆採購並依實際付款金額辦理退款。</p>"
+          }
+        },
+        "faq_05": {
+          "type": "faq",
+          "settings": {
+            "question": "商品大約多久可以收到？",
+            "answer": "<p>一般約需 2～3 週，實際時間仍可能受到日本出貨進度、國際物流、海關或日本連假影響而延後。</p>"
+          }
+        },
+        "faq_06": {
+          "type": "faq",
+          "settings": {
+            "question": "收到商品有問題或外盒受損怎麼處理？",
+            "answer": "<p>商品會盡量妥善包裝，但日本原廠外盒在運送過程中仍可能產生輕微碰撞或壓痕。若收到商品後發現異常，請保留完整、未剪輯的開箱錄影並聯絡我們，以便確認後續處理方式。</p>"
+          }
+        }
+      },
+      "block_order": [
+        "faq_01",
+        "faq_02",
+        "faq_03",
+        "faq_04",
+        "faq_05",
+        "faq_06"
+      ],
+      "settings": {
+        "eyebrow": "FAQ",
+        "heading": "常見問題",
+        "intro": "<p>關於日本代購、付款、配送與售後的常見問題，我們先幫你整理在這裡。</p>"
+      }
+    }
+  },
+  "order": [
+    "faq"
+  ]
+}

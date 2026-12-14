@@ -1,0 +1,110 @@
+{%- assign disclosure_surface = surface | default: 'product_page' -%}
+{%- assign disclosures = product.metafields.shopify.disclosure.value -%}
+{%- assign description_display = product.description
+  | replace: '官方目前顯示缺貨，因此維持不可購買。', ''
+  | replace: '官方頁面目前仍列於販售商品。', ''
+-%}
+{%- assign description_parts = description_display | split: '<details' -%}
+{%- assign rendered_disclosures_count = 0 -%}
+
+{%- capture disclosure_details -%}
+  {%- if disclosures != blank -%}
+    {%- for disclosure in disclosures -%}
+      {%- assign surfaces = disclosure.display_preferences.value.surfaces -%}
+      {%- if surfaces contains disclosure_surface -%}
+        {%- assign title = disclosure.title.value -%}
+        {%- assign img = disclosure.symbol.value -%}
+        {%- assign content = disclosure.content -%}
+        <div class="disclosures-item">
+          {%- if title != blank or img != blank -%}
+            <div class="disclosures-item__header">
+              {%- if img != blank -%}
+                <img
+                  src="{{ img | image_url: width: 40 }}"
+                  srcset="{{ img | image_url: width: 20 }} 1x, {{ img | image_url: width: 40 }} 2x, {{ img | image_url: width: 60 }} 3x"
+                  alt=""
+                  class="disclosures__icon"
+                  width="40"
+                  height="31"
+                  loading="lazy"
+                >
+              {%- endif -%}
+              {%- if title != blank -%}
+                <span>{{ title }}</span>
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+          <div class="disclosures-item__content">
+            {{ content | metafield_tag }}
+          </div>
+        </div>
+        {%- assign rendered_disclosures_count = rendered_disclosures_count | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+<div class="dalin-product-information">
+  {%- if rendered_disclosures_count > 0 or description_parts.size > 1 -%}
+    <div class="product__accordion accordion quick-add-hidden">
+      <details id="DalinProductDetails-{{ product.id }}">
+        <summary>
+          <div class="summary__title">
+            <h2 class="h4 accordion__title inline-richtext">{{ 'products.product.details_accordion_title' | t }}</h2>
+          </div>
+          {{- 'icon-caret.svg' | inline_asset_content -}}
+        </summary>
+        <div class="accordion__content rte" id="DalinProductDetailsContent-{{ product.id }}">
+          {%- if description_parts.size > 1 -%}
+            {%- for description_detail in description_parts offset: 1 -%}
+              {%- assign description_detail_parts = description_detail | split: '</summary>' -%}
+              {%- if description_detail_parts.size > 1 -%}
+                {%- assign description_summary = description_detail_parts | first | split: '<summary>' | last | strip_html | strip -%}
+                {%- assign description_body_parts = description_detail_parts | last | split: '</details>' -%}
+                {%- assign description_body = description_body_parts | first -%}
+                {%- if description_summary != blank and description_summary != '詳細情報' and description_summary != '詳細資訊' -%}
+                  <h4>{{ description_summary | escape }}</h4>
+                {%- endif -%}
+                {{- description_body -}}
+                {%- if description_body_parts.size > 1 -%}
+                  {{- description_body_parts | last -}}
+                {%- endif -%}
+              {%- else -%}
+                {{- '<details' | append: description_detail -}}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+          {{ disclosure_details }}
+        </div>
+      </details>
+    </div>
+  {%- endif -%}
+
+  <div class="product__accordion accordion quick-add-hidden">
+    <details id="DalinShipping-{{ product.id }}">
+      <summary>
+        <div class="summary__title">
+          <h2 class="h4 accordion__title inline-richtext">{{ 'products.product.shipping_accordion_title' | t }}</h2>
+        </div>
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </summary>
+      <div class="accordion__content rte" id="DalinShippingContent-{{ product.id }}">
+        <p>{{ 'products.product.shipping_accordion_content' | t }}</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="product__accordion accordion quick-add-hidden">
+    <details id="DalinPurchaseNotes-{{ product.id }}">
+      <summary>
+        <div class="summary__title">
+          <h2 class="h4 accordion__title inline-richtext">{{ 'products.product.purchase_accordion_title' | t }}</h2>
+        </div>
+        {{- 'icon-caret.svg' | inline_asset_content -}}
+      </summary>
+      <div class="accordion__content rte" id="DalinPurchaseNotesContent-{{ product.id }}">
+        <p>{{ 'products.product.purchase_accordion_content' | t }}</p>
+      </div>
+    </details>
+  </div>
+</div>

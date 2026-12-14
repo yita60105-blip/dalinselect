@@ -1,0 +1,37 @@
+.related-products {
+  display: block;
+}
+
+.related-products__heading {
+  margin: 0 0 3rem;
+}
+
+
+/* Dalin Select related products — clean global product-card rhythm */
+.related-products {
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+.related-products__heading {
+  margin: 0 0 1.8rem;
+  font-size: clamp(2.2rem, 3vw, 2.8rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.related-products .product-grid {
+  row-gap: 2rem;
+}
+.related-products .card__information {
+  padding-top: 0.7rem;
+  padding-bottom: 0.4rem;
+}
+@media screen and (min-width: 750px) {
+  .related-products {
+    padding-left: 5rem;
+    padding-right: 5rem;
+  }
+  .related-products__heading {
+    margin-bottom: 2.2rem;
+  }
+}

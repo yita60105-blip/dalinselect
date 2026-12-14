@@ -1,0 +1,135 @@
+.dalin-collection-heading,
+.dalin-brand-catalog {
+  padding-top: 2.4rem;
+  padding-bottom: 2.4rem;
+}
+
+.dalin-collection-heading .h1,
+.dalin-brand-catalog__header .h1 {
+  margin: 0 0 1rem;
+  color: rgb(var(--color-foreground));
+}
+
+.dalin-collection-heading .rte,
+.dalin-brand-catalog__description {
+  max-width: 72rem;
+  color: var(--dalin-text-muted);
+}
+
+.dalin-brand-catalog__brands {
+  margin-top: 2.8rem;
+}
+
+.dalin-brand-catalog__section-title {
+  margin: 0 0 1.4rem;
+  color: rgb(var(--color-foreground));
+  font-size: calc(var(--font-heading-scale) * 2rem);
+}
+
+.dalin-brand-catalog__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin: 0;
+}
+
+.dalin-brand-catalog__item {
+  min-width: 0;
+}
+
+.dalin-brand-catalog__card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--text-boxes-radius, 0.4rem);
+  background: transparent;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dalin-brand-catalog__card:hover .dalin-brand-catalog__name {
+    text-decoration: underline;
+    text-underline-offset: 0.5rem;
+  }
+}
+
+.dalin-brand-catalog__card:focus-visible {
+  outline: 0.2rem solid rgb(var(--color-foreground));
+  outline-offset: 0.3rem;
+}
+
+.dalin-brand-catalog__media {
+  display: flex;
+  aspect-ratio: 4 / 3;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--dalin-surface);
+  border-radius: var(--media-radius, 0.4rem);
+}
+
+.dalin-brand-catalog__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dalin-brand-catalog__placeholder {
+  color: var(--dalin-text-muted);
+  font-size: 3.6rem;
+  font-weight: 600;
+}
+
+.dalin-brand-catalog__details {
+  display: flex;
+  min-height: 6.2rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 1.2rem 0;
+}
+
+.dalin-brand-catalog__name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.dalin-brand-catalog__link {
+  flex: 0 0 auto;
+  color: var(--dalin-text-muted);
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+@media screen and (min-width: 750px) {
+  .dalin-collection-heading,
+  .dalin-brand-catalog {
+    padding-top: 3.6rem;
+    padding-bottom: 3.6rem;
+  }
+
+  .dalin-brand-catalog__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.8rem;
+  }
+
+  .dalin-brand-catalog__name {
+    font-size: 1.8rem;
+  }
+
+  .dalin-brand-catalog__link {
+    font-size: 1.4rem;
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .dalin-brand-catalog__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

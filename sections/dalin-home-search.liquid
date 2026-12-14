@@ -1,0 +1,60 @@
+{%- comment -%}
+  首頁搜尋列（design-system 3-1）：放在 Hero 之後、分類之前。
+  真正的 GET 表單，沒有 JS 也能搜尋。輸入框 16px（避免 iPhone 自動放大）、高 48。
+  可在主題編輯器整段刪除或隱藏。
+{%- endcomment -%}
+<div class="dalin-home-search color-{{ section.settings.color_scheme | default: 'scheme-1' }} gradient">
+  <div class="dalin-home-search__inner page-width">
+    <form class="dalin-home-search__form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="DalinHomeSearch-{{ section.id }}">{{ 'general.search.search' | t }}</label>
+      <span class="dalin-home-search__icon svg-wrapper" aria-hidden="true">{{ 'icon-search.svg' | inline_asset_content }}</span>
+      <input
+        id="DalinHomeSearch-{{ section.id }}"
+        class="dalin-home-search__input"
+        type="search"
+        name="q"
+        value=""
+        enterkeyhint="search"
+        autocomplete="off"
+        placeholder="{{ section.settings.placeholder | escape }}"
+      >
+      <input type="hidden" name="options[prefix]" value="last">
+    </form>
+  </div>
+</div>
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .dalin-home-search__inner {
+    padding-block: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    #shopify-section-{{ section.id }} .dalin-home-search__inner {
+      padding-block: {{ section.settings.padding_top }}px {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{% stylesheet %}
+  .dalin-home-search__form { position: relative; display: block; max-inline-size: 64rem; }
+  .dalin-home-search__icon { position: absolute; inset-block-start: 50%; inset-inline-start: 1.6rem; display: flex; width: 2rem; height: 2rem; transform: translateY(-50%); color: var(--dalin-text-muted); pointer-events: none; }
+  .dalin-home-search__icon svg { width: 100%; height: 100%; }
+  .dalin-home-search__input { box-sizing: border-box; display: block; width: 100%; min-height: 4.8rem; padding: 0 1.6rem 0 4.8rem; border: 1px solid var(--dalin-line-strong); border-radius: var(--inputs-radius, .8rem); background: rgb(var(--color-background)); color: rgb(var(--color-foreground)); font: inherit; font-size: 1.6rem; letter-spacing: .02em; -webkit-appearance: none; appearance: none; }
+  .dalin-home-search__input::-webkit-search-cancel-button { -webkit-appearance: none; }
+  .dalin-home-search__input:focus-visible { outline: .2rem solid rgb(var(--color-foreground)); outline-offset: .2rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "首頁搜尋列",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": { "templates": ["index"] },
+  "settings": [
+    { "type": "text", "id": "placeholder", "label": "提示文字", "default": "搜尋商品名稱、品牌" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "配色", "default": "scheme-1" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 48, "step": 4, "unit": "px", "label": "上方間距", "default": 16 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 48, "step": 4, "unit": "px", "label": "下方間距", "default": 16 }
+  ],
+  "presets": [{ "name": "首頁搜尋列" }]
+}
+{% endschema %}
