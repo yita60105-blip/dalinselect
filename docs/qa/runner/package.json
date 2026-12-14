@@ -1,0 +1,12 @@
+{
+  "name": "dalin-qa-runner",
+  "private": true,
+  "description": "Dalin Select 主題改版的截圖與基本檢查工具（給 dalin-tester 使用，不屬於 Shopify 主題）",
+  "type": "module",
+  "scripts": {
+    "shoot": "node shoot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.57.0"
+  }
+}

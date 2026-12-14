@@ -1,0 +1,13 @@
+# 套件
+node_modules/
+
+# 機密（代理也被禁止讀取）
+.env
+.env.*
+
+# 個人的 Claude Code 設定
+.claude/settings.local.json
+
+# 系統檔
+.DS_Store
+Thumbs.db

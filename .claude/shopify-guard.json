@@ -1,0 +1,10 @@
+{
+  "_說明": "Dalin Select 改版的 Shopify 安全設定。由 .claude/hooks/shopify-guard.mjs 讀取。devThemeId 請由使用者本人填入「Horizon - Dalin 改版開發中」的主題 ID（純數字）。代理不可修改此檔。",
+  "store": "dalinselect.myshopify.com",
+  "devThemeId": "",
+  "protectedThemeIds": {
+    "186219921623": "Horizon - Dalin 即時庫存確認（上線中 MAIN）",
+    "187725414615": "Horizon - Dalin 首頁服務卡（草稿）",
+    "186113851607": "DalinSelect - Original + SEO Safe"
+  }
+}
